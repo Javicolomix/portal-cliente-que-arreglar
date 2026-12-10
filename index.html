@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal Cliente: qué arreglar · Opción B</title>
+<title>Portal Cliente: mejoras e iteraciones</title>
 <meta name="claude:search" content="Opción B de la revista digital Portal Cliente de Lexy, separada en tres partes: lo que dicen los clientes, lo que dicen los capitanes de servicio y la mezcla de ambos. Gráficos redondos, votos con puntos, gráfico mariposa y hoja de ruta, con giro de página.">
 <style>
 /*
@@ -460,6 +460,38 @@ u.or{text-decoration:none;background:linear-gradient(var(--orange),var(--orange)
   .ca2 .mos{position:relative;right:auto;top:auto;bottom:auto;width:auto;height:340px;margin:0 18px 22px 24px}
 }
 
+
+/* Canto del libro: hojas apiladas en el borde izquierdo */
+.slot.l::before,.slot.l:empty + .slot.r::before{content:"";position:absolute;left:-20px;top:7px;bottom:7px;width:20px;border-radius:6px 0 0 6px;
+  background:linear-gradient(90deg,rgba(11,1,60,.10),transparent 40%),repeating-linear-gradient(90deg,#ffffff 0 2px,#bdb8dc 2px 3px);
+  box-shadow:-5px 5px 14px rgba(11,1,60,.28),inset -4px 0 6px rgba(11,1,60,.18)}
+.slot.r::after{content:"";position:absolute;right:-12px;top:7px;bottom:7px;width:12px;border-radius:0 4px 4px 0;
+  background:repeating-linear-gradient(90deg,#cfcce4 0 .8px,#fdfdff .8px 2.4px);box-shadow:3px 3px 8px rgba(11,1,60,.18)}
+.book.single .slot.r::after{display:none}
+.slot:empty::before,.slot:empty::after{display:none}
+
+.book.single .slot.l>.page{box-shadow:inset 14px 0 18px -10px rgba(11,1,60,.25)}
+.book.single .slot.l::after{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;pointer-events:none;z-index:2;background:linear-gradient(90deg,rgba(11,1,60,.22),rgba(11,1,60,.06) 45%,transparent)}
+@media (max-width:699px){
+  .two{grid-template-columns:1fr!important;gap:22px!important}
+  .slot.l::before{left:-9px;width:9px;top:5px;bottom:5px}
+  .book.single .slot.l::after{width:16px;border-radius:8px 0 0 8px}
+}
+
+
+/* Cinta marcapáginas que cuelga del libro */
+.ribbon{position:absolute;left:calc(50% + 70px);top:-8px;width:26px;height:8px;z-index:6;pointer-events:none;background:#d9862a;border-radius:3px 3px 0 0}
+.ribbon::after{content:"";position:absolute;left:0;top:606px;width:26px;height:74px;
+  background:linear-gradient(90deg,#d9862a,#f0a23b 45%,#f6b85e 60%,#e0912f);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:drop-shadow(0 3px 3px rgba(11,1,60,.25))}
+.book.single .ribbon{left:auto;right:130px}
+@media (max-width:699px){
+  .book,.book.single{margin-bottom:70px}
+  .ribbon{left:auto!important;right:48px;top:auto;bottom:-62px;height:62px;width:20px;border-radius:0;
+    background:linear-gradient(90deg,#d9862a,#f0a23b 45%,#f6b85e 60%,#e0912f);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+  .ribbon::after{display:none}
+}
+
 .static .bar .tr b,.static .rg .v,.static .donut .sg,.static .bfr b,.static .vt .dots i,.static .mt i{transition:none}
 
 @media (max-width:699px){
@@ -503,7 +535,7 @@ u.or{text-decoration:none;background:linear-gradient(var(--orange),var(--orange)
 <body>
 
 <header class="top">
-  <div><b>Portal Cliente: qué arreglar</b> <span id="where"></span></div>
+  <div><b>Portal Cliente: mejoras e iteraciones</b> <span id="where"></span></div>
   <div class="tools">
     <button class="ib" id="view" type="button" aria-pressed="false" title="Ver una página a la vez" aria-label="Ver una página a la vez"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1.5"/></svg></button>
     <button class="ib" id="snd" type="button" aria-pressed="false" title="Activar sonido de página" aria-label="Activar sonido de página"><svg id="snd-i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg></button>
@@ -512,7 +544,7 @@ u.or{text-decoration:none;background:linear-gradient(var(--orange),var(--orange)
 
 <main class="stage" id="stage">
   <button class="arrow prev" id="prev" type="button" aria-label="Página anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <div class="book" id="book"><div class="slot l" id="sl"></div><div class="slot r" id="sr"></div></div>
+  <div class="book" id="book"><div class="slot l" id="sl"></div><div class="slot r" id="sr"></div><span class="ribbon" aria-hidden="true"></span></div>
   <button class="arrow next" id="next" type="button" aria-label="Página siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
 </main>
 
@@ -532,7 +564,7 @@ u.or{text-decoration:none;background:linear-gradient(var(--orange),var(--orange)
   <div class="lt">
     <img src="recursos/logo-azul.svg" alt="Lexy" style="width:120px;height:auto">
     <div>
-      <h1><i>»</i>Portal Cliente: qué arreglar</h1>
+      <h1><i>»</i>Portal Cliente: mejoras e iteraciones</h1>
       <p class="sub">Diagnóstico diciembre 2026</p>
     </div>
     <p class="meta">Lo que nos dijeron 87 clientes y los capitanes de cada servicio, y qué haremos con eso.</p>
@@ -579,7 +611,7 @@ u.or{text-decoration:none;background:linear-gradient(var(--orange),var(--orange)
   <div class="strip"><span class="pt">PARTE 1 · CLIENTES</span><span class="pn">4</span></div>
   <div class="body">
     <h2 class="h"><i>»</i>Les gusta el portal. Los menos conformes piden hablar con alguien.</h2>
-    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:34px">
+    <div class="two" style="display:grid;grid-template-columns:1.1fr 1fr;gap:34px">
       <div>
         <p class="lbl" style="margin-bottom:12px">¿Cómo evalúas el portal? · 86 respuestas</p>
         <div class="donut-w">
@@ -644,7 +676,7 @@ u.or{text-decoration:none;background:linear-gradient(var(--orange),var(--orange)
   <div class="body">
     <h2 class="h"><i>»</i>Para ellos, lo primero es el camino: pasos y plazos</h2>
     <p class="lead">Cada punto es un capitán que marcó esa opción.</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
+    <div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
       <div><p class="lbl" style="margin-bottom:12px">Qué necesita saber el cliente</p>
       <div class="votes"><div class="vt hi" title="Próximos pasos y plazos: 5 de 5"><span>Próximos pasos y plazos</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="on" style="--d:4"></i></span><b>5</b></div><div class="vt hi" title="En qué etapa va su caso: 4 de 5"><span>En qué etapa va su caso</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="" style="--d:4"></i></span><b>4</b></div><div class="vt " title="Documentos que faltan: 2 de 5"><span>Documentos que faltan</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>2</b></div><div class="vt " title="Qué significa un escrito: 1 de 5"><span>Qué significa un escrito</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>1</b></div><div class="vt " title="Pagos y cuotas: 1 de 5"><span>Pagos y cuotas</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>1</b></div><div class="vt " title="Qué pasa al terminar: 1 de 5"><span>Qué pasa al terminar</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>1</b></div><div class="vt z" title="Quién lleva su caso: 0 de 5"><span>Quién lleva su caso</span><span class="dots" aria-hidden="true"><i class="" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>0</b></div></div></div>
       <div><p class="lbl" style="margin-bottom:12px">Qué agregarían al portal</p>
@@ -822,7 +854,7 @@ u.or{text-decoration:none;background:linear-gradient(var(--orange),var(--orange)
         <div><h3>Fecha</h3><p>Diciembre 2026.</p><p style="margin-top:10px">Lexy.</p></div>
       </div>
     </div>
-    <p style="font-size:13px;color:var(--lav2)">Portal Cliente: qué arreglar · Opción B</p>
+    <p style="font-size:13px;color:var(--lav2)">Portal Cliente: mejoras e iteraciones · Diciembre 2026</p>
   </div>
 </article>
 </div>
@@ -866,8 +898,8 @@ function spreadOf(pi){ return spreads().findIndex(s => s.includes(pi)); }
 function fit(){
   if (narrow.matches) { book.style.transform = ''; return; }
   const w = single() ? 960 : 1920;
-  const s = Math.min((stage.clientWidth - 140) / w, (stage.clientHeight - 24) / 600);
-  book.style.transform = 'translate(-50%,-50%) scale(' + Math.max(.2, s) + ')';
+  const s = Math.min((stage.clientWidth - 140) / w, (stage.clientHeight - 110) / 600);
+  book.style.transform = 'translate(-50%,calc(-50% - 34px)) scale(' + Math.max(.2, s) + ')';
 }
 function place(slot, idx){
   slot.innerHTML = '';
@@ -908,16 +940,39 @@ function count(p){
 
 /* Sonido de papel (sintetizado, apagado por defecto) */
 let ac = null, sound = false;
+/* Sonido de hoja: "Revista dulce" (papel liviano, suave, sin golpe pesado) */
+const FLIP = { len:.9, t1:.36, w1:.26, land:.74, lw:.018, crack:.0035, cdec:.978, air:.09, airAmt:1.2, low:2.5, hp:350, lp:6000, pk:1.5, gain:.3 };
+function flipBuffer(p){
+  const sr = ac.sampleRate, n = Math.floor(sr * p.len);
+  const buf = ac.createBuffer(1, n, sr), d = buf.getChannelData(0);
+  const env = t => Math.exp(-Math.pow((t - p.t1) / p.w1, 2)) + .5 * Math.exp(-Math.pow((t - p.land) / (p.lw * 1.8), 2));
+  let air = 0, low = 0, crack = 0, peak = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / sr, e = env(t), w = Math.random() * 2 - 1;
+    air += p.air * (w - air);
+    low += .012 * (w - low);
+    if (Math.random() < e * p.crack) crack = (.35 + Math.random() * .65) * e;
+    crack *= p.cdec;
+    const land = Math.exp(-Math.pow((t - p.land) / p.lw, 2));
+    const fade = Math.min(1, (p.len - t) / .05, t / .03);
+    const v = (air * e * p.airAmt + crack * (Math.random() * 2 - 1) * .9 + low * land * p.low) * fade;
+    d[i] = v; peak = Math.max(peak, Math.abs(v));
+  }
+  for (let i = 0; i < n; i++) d[i] = d[i] / peak * .85;
+  return buf;
+}
 function rustle(){
   if (!sound) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    const len = .32, buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) { const t = i / d.length; d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * t), 2) * (0.6 + 0.4 * Math.random()); }
-    const src = ac.createBufferSource(); src.buffer = buf;
-    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = .7;
-    const g = ac.createGain(); g.gain.value = .16;
-    src.connect(bp).connect(g).connect(ac.destination); src.start();
+    const p = FLIP, src = ac.createBufferSource(); src.buffer = flipBuffer(p);
+    src.playbackRate.value = .95 + Math.random() * .1;
+    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = p.hp;
+    const pk = ac.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 3200; pk.Q.value = .8; pk.gain.value = p.pk;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = p.lp;
+    const g = ac.createGain(); g.gain.value = p.gain;
+    src.connect(hp).connect(pk).connect(lp).connect(g).connect(ac.destination);
+    src.start();
   } catch (e) {}
 }
 
