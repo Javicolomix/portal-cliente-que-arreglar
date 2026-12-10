@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Cliente: qué arreglar · Opción B</title>
+<meta name="claude:search" content="Opción B de la revista digital Portal Cliente de Lexy, separada en tres partes: lo que dicen los clientes, lo que dicen los capitanes de servicio y la mezcla de ambos. Gráficos redondos, votos con puntos, gráfico mariposa y hoja de ruta, con giro de página.">
+<style>
+/*
+VOICE   cercano y profesional; revista interna para el equipo legal y de producto.
+IDEA    una revista en tres partes con código de color: Clientes índigo, Capitanes naranja, La mezcla azul marino.
+PICTURE las portadillas de color pleno de cada parte y el gráfico mariposa donde ambos lados se encuentran.
+COLOUR  Lexy: azul marino, índigo, lavanda; naranja de marca para los capitanes.
+TYPE    Switzer para títulos y cifras grandes, Geist para el texto.
+*/
+@font-face{font-family:"Switzer";src:url(recursos/switzer-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist";src:url(recursos/geist-sans-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --navy:#0b013c;--indigo:#4648d4;--deep:#4429cc;--lav:#9d90fc;--lav2:#c9c3fd;--soft:#f0f0fb;--orange:#f0a23b;--or-soft:#fff3df;--or-ink:#8a5200;
+  --paper:#ffffff;--ink:#202124;--ink2:#4f5157;--muted:#696c75;--line:#ececef;
+  --desk:light-dark(#e7e5f4,#07012a);--chrome:light-dark(#ffffff,#16113d);--chrome-ink:light-dark(#202124,#ecebf5);--chrome-line:light-dark(#dedee3,#2c2660);
+  --fd:"Switzer","Geist",system-ui,sans-serif;--fb:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pc:var(--indigo);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--chrome-ink);font:16px/1.5 var(--fb);overflow:hidden;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right));padding-left:max(16px,env(safe-area-inset-left))}
+.top b{font-family:var(--fd);font-weight:600;font-size:15px}
+.top span{font-size:14px;color:color-mix(in srgb,var(--chrome-ink) 65%,transparent)}
+.tools{display:flex;gap:8px}
+.ib{width:44px;height:40px;border-radius:6px;border:1px solid var(--chrome-line);background:var(--chrome);display:grid;place-items:center;cursor:pointer}
+.ib:hover{border-color:var(--indigo)}
+.ib:focus-visible,.arrow:focus-visible,.th:focus-visible,.more:focus-visible,.toc-r:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.ib[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+
+.stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
+.book{position:absolute;left:50%;top:50%;width:1920px;height:600px;perspective:2600px;transform-origin:center;transform:translate(-50%,-50%)}
+.book.single{width:960px}
+.slot{position:absolute;top:0;width:960px;height:600px}
+.slot.l{left:0}.slot.r{left:960px}
+.book.single .slot.r{display:none}.book.single .slot.l{left:0}
+.book:not(.single)::after{content:"";position:absolute;left:930px;top:0;width:60px;height:600px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(11,1,60,.10) 48%,rgba(11,1,60,.16) 50%,rgba(11,1,60,.10) 52%,transparent);z-index:3}
+.slot:empty{display:none}
+.leaf{position:absolute;top:0;width:960px;height:600px;transform-style:preserve-3d;z-index:5;pointer-events:none}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper)}
+.leaf .face.back{transform:rotateY(180deg)}
+.leaf .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%,transparent 70%,rgba(0,0,0,.12));opacity:var(--shade,0)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:8px;border:1px solid var(--chrome-line);background:var(--chrome);display:grid;place-items:center;cursor:pointer;z-index:10}
+.arrow:disabled{opacity:.3;cursor:default}
+.arrow.prev{left:max(12px,env(safe-area-inset-left))}.arrow.next{right:max(12px,env(safe-area-inset-right))}
+
+.thumbs{flex:none;display:flex;gap:10px;overflow-x:auto;padding:10px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));justify-content:safe center;scrollbar-width:thin}
+.th{flex:none;width:100px;border:2px solid transparent;border-radius:6px;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center}
+.th .mini{width:96px;height:60px;overflow:hidden;position:relative;border-radius:3px;background:#fff;box-shadow:0 1px 3px rgba(11,1,60,.18)}
+.th .mini .page{position:absolute;left:0;top:0;transform:scale(.1);transform-origin:0 0;pointer-events:none}
+.th small{font-size:12px;color:color-mix(in srgb,var(--chrome-ink) 70%,transparent);white-space:nowrap}
+.th[aria-current=true]{border-color:var(--indigo)}
+
+/* ---------- Página ---------- */
+#store{display:none}
+.page{position:relative;width:960px;height:600px;background:var(--paper);color:var(--ink);overflow:hidden;font:17px/1.45 var(--fb)}
+.page.cli{--pc:var(--indigo);--ps:var(--soft);--pt:var(--indigo)}
+.page.cap{--pc:var(--orange);--ps:var(--or-soft);--pt:var(--or-ink)}
+.page.mix{--pc:var(--navy);--ps:var(--soft);--pt:var(--navy)}
+.page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--pc)}
+.page.mix::before{background:linear-gradient(var(--indigo) 50%,var(--orange) 50%)}
+.strip{position:absolute;left:10px;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 32px 0 40px;font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--muted)}
+.strip .pt{display:inline-flex;align-items:center;gap:8px;color:var(--pt)}
+.strip .pt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.strip .pn{font-family:var(--fd);font-size:15px;color:var(--navy);letter-spacing:0}
+.body{position:absolute;inset:46px 0 0 10px;padding:6px 40px 0 40px;display:flex;flex-direction:column;gap:16px}
+.h{font-family:var(--fd);font-weight:600;font-size:36px;line-height:1.05;letter-spacing:-.025em;color:var(--navy);text-wrap:balance}
+.h i{font-style:normal;color:var(--pc);margin-right:8px}
+.page.cap .h i{color:var(--orange)}
+.lead{font-size:17px;color:var(--ink2);max-width:62ch;margin-top:-4px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding:10px 0 14px;font-size:13px;color:var(--muted)}
+.more{border:1px solid var(--line);background:#fff;color:var(--indigo);font-weight:600;font-size:13px;border-radius:6px;padding:6px 12px;cursor:pointer;flex:none}
+.more:hover{border-color:var(--indigo)}
+.lbl{font-size:14px;font-weight:600;color:var(--ink2)}
+.note{font-size:13px;color:var(--muted)}
+
+/* Portadillas */
+.sep{color:#fff}
+.sep::before{display:none}
+.sep.cli{background:var(--indigo)}.sep.cap{background:var(--orange);color:var(--navy)}.sep.mix{background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%239d90fc' stroke-opacity='.2' stroke-width='1.2'%3E%3Cpath d='M0 0L120 120L240 0M0 240L120 120L240 240M60 60V180M180 60V180M60 180L0 240M180 60L240 0M120 0V60M120 180V240'/%3E%3C/g%3E%3C/svg%3E");background-size:200px 200px}
+.sep .in-s{position:absolute;inset:0;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.sep .big{font-family:var(--fd);font-weight:600;font-size:150px;line-height:.8;letter-spacing:-.05em;opacity:.22}
+.sep h2{font-family:var(--fd);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.035em}
+.sep .sub{font-size:20px;margin-top:12px;max-width:44ch;opacity:.9}
+.sep .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sep .f{border-top:2px solid currentColor;padding-top:12px}
+.sep .f b{display:block;font-family:var(--fd);font-weight:600;font-size:46px;line-height:1;letter-spacing:-.03em}
+.sep .f>span{font-size:15px;opacity:.9}
+.sep .deco{position:absolute;right:-90px;top:-90px;width:380px;height:380px;border-radius:50%;border:60px solid rgba(255,255,255,.1)}
+.sep.cap .deco{border-color:rgba(11,1,60,.08)}
+.sep.mix .deco{border-color:rgba(70,72,212,.35);right:-40px}
+.sep.mix .deco2{position:absolute;right:120px;top:-90px;width:380px;height:380px;border-radius:50%;border:60px solid rgba(240,162,59,.3)}
+.sep .pn2{position:absolute;right:28px;bottom:22px;font-family:var(--fd);font-size:15px;opacity:.8}
+
+/* Barras */
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:var(--lw,150px) minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:15px}
+.bar .nm{color:var(--ink2);line-height:1.2}
+.bar .tr{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar .tr b{display:block;height:100%;width:0;background:var(--lav);border-radius:3px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar .vl{font-variant-numeric:tabular-nums;font-weight:600;color:var(--navy);text-align:right}
+.bar.wr .tr b{background:var(--navy)}
+.in .bar .tr b{width:var(--w)}
+
+/* Dona */
+.donut-w{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.donut{position:relative;width:200px;height:200px}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:15}
+.donut .sg{opacity:0;transition:opacity .5s ease;transition-delay:calc(var(--i)*.12s)}
+.in .donut .sg{opacity:1}
+.donut .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut .ctr b{font-family:var(--fd);font-weight:600;font-size:52px;line-height:1;letter-spacing:-.04em;color:var(--navy)}
+.donut .ctr>span{font-size:13px;color:var(--ink2);line-height:1.25;margin-top:4px;max-width:120px}
+.dleg{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.dleg div{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;color:var(--ink2)}
+.dleg i{width:14px;height:14px;border-radius:3px}
+.dleg b{color:var(--navy);font-variant-numeric:tabular-nums}
+.dleg small{color:var(--muted);font-weight:400;margin-left:6px}
+
+/* Anillos: lista grande + pequeños */
+.rk{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;flex:1}
+.hero-r{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.hero-r:last-child{border-bottom:0}
+.rg{position:relative}
+.rg svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.rg circle{fill:none}
+.rg .tk2{stroke:var(--soft)}
+.rg .v{stroke:var(--lav);stroke-dasharray:0 100;transition:stroke-dasharray 1.1s cubic-bezier(.2,.7,.2,1)}
+.in .rg .v{stroke-dasharray:var(--p) 100}
+.rg.c1 .v{stroke:var(--indigo)}.rg.c0 .v{stroke:var(--navy)}.rg.mute .v{stroke:#b9bac2}
+.rg b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fd);font-weight:600;color:var(--navy);letter-spacing:-.03em}
+.hero-r .rg{width:150px;height:150px}.hero-r .rg circle{stroke-width:12}.hero-r .rg b{font-size:40px}
+.hero-r h3{font-family:var(--fd);font-weight:600;font-size:24px;line-height:1.1;color:var(--navy);letter-spacing:-.015em}
+.hero-r p{font-size:15px;color:var(--ink2);margin-top:6px}
+.smalls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;align-content:start}
+.sm{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.sm .rg{width:64px;height:64px}.sm .rg circle{stroke-width:13}.sm .rg b{font-size:17px}
+.sm p{font-size:14.5px;line-height:1.25;color:var(--ink2)}
+
+/* Citas */
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1;align-content:start}
+.q{border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.4;color:var(--navy);display:flex;flex-direction:column;gap:8px;background:var(--ps,var(--soft))}
+.q::before{content:"»";font-family:var(--fd);font-weight:600;font-size:26px;line-height:.6;color:var(--pc)}
+.q small{font-size:12.5px;color:var(--muted);margin-top:auto}
+.q .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--pt);background:#fff;border-radius:999px;padding:2px 9px}
+.q.big{grid-column:span 2;font-family:var(--fd);font-size:22px;line-height:1.25;font-weight:500;letter-spacing:-.01em}
+
+/* Votos de capitanes */
+.votes{display:flex;flex-direction:column;gap:9px}
+.vt{display:grid;grid-template-columns:minmax(0,1fr) auto 26px;gap:12px;align-items:center;font-size:15px;color:var(--ink2)}
+.vt .dots{display:flex;gap:5px}
+.vt .dots i{width:15px;height:15px;border-radius:50%;border:2px solid #f3d3a6;background:transparent;transform:scale(.4);opacity:0;transition:transform .4s ease,opacity .4s ease;transition-delay:calc(var(--d)*.06s)}
+.in .vt .dots i{transform:none;opacity:1}
+.vt .dots i.on{background:var(--orange);border-color:var(--orange)}
+.vt b{font-variant-numeric:tabular-nums;color:var(--navy);text-align:right}
+.vt.z{color:var(--navy);font-weight:600}
+.vt.z b{color:var(--or-ink)}
+.vt.hi{color:var(--navy);font-weight:600}
+
+/* Tarjetas de capitanes */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cd{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.cd h3{font-family:var(--fd);font-size:17px;font-weight:600;color:var(--navy);line-height:1.2}
+.cd p{font-size:14px;color:var(--ink2);line-height:1.4}
+.cd small{font-size:12.5px;color:var(--or-ink);font-weight:600}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.idea{background:var(--or-soft);border-radius:6px;padding:12px;font-size:14px;line-height:1.35;color:var(--navy)}
+.idea b{display:block;font-family:var(--fd);font-size:15.5px;margin-bottom:4px}
+
+/* Mariposa */
+.bf-leg{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.bf-leg span{display:inline-flex;align-items:center;gap:8px}
+.bf-leg i{width:12px;height:12px;border-radius:3px}
+.bf{display:flex;flex-direction:column;gap:5px}
+.bfr{display:grid;grid-template-columns:44px minmax(0,1fr) 230px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14.5px;padding:3px 0;border-radius:6px}
+.bfr .lt,.bfr .rt{height:16px;position:relative}
+.bfr .lt b,.bfr .rt b{position:absolute;top:0;bottom:0;width:0;border-radius:3px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bfr .lt b{right:0;background:var(--indigo)}.bfr .rt b{left:0;background:var(--orange)}
+.in .bfr .lt b{width:var(--c)}.in .bfr .rt b{width:var(--k)}
+.bfr .lt::after,.bfr .rt::after{content:"";position:absolute;top:7px;height:2px;left:0;right:0;background:var(--line);z-index:-1}
+.bfr .nm{text-align:center;color:var(--navy);line-height:1.15}
+.bfr .cv{text-align:right;font-weight:600;color:var(--indigo);font-variant-numeric:tabular-nums}
+.bfr .kv{font-weight:600;color:var(--or-ink);font-variant-numeric:tabular-nums}
+.bfr.blind{background:#fff8ec;outline:2px solid var(--orange)}
+.bfr.blind .nm{font-weight:700}
+
+/* Coinciden / solo */
+.venn{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:12px;flex:1;align-content:start}
+.vc{border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.vc.a{background:var(--soft)}.vc.b{background:var(--navy);color:#fff}.vc.c{background:var(--or-soft)}
+.vc .k{font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.vc.a .k{color:var(--indigo)}.vc.b .k{color:var(--lav2)}.vc.c .k{color:var(--or-ink)}
+.vc h3{font-family:var(--fd);font-size:22px;font-weight:600;line-height:1.1;letter-spacing:-.015em}
+.vc.a h3,.vc.c h3{color:var(--navy)}
+.vc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.vc li{font-size:14.5px;line-height:1.35}
+.vc li b{display:block;font-family:var(--fd);font-size:16px}
+.vc li span{opacity:.8}
+.key{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;border:2px solid var(--orange);border-radius:8px;padding:12px 18px;background:#fff8ec}
+.key .star{width:42px;height:42px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:var(--navy)}
+.key .kl{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--or-ink)}
+.key p{font-size:15.5px;color:var(--ink2)}
+.key .kv{font-family:var(--fd);font-weight:600;font-size:24px;color:var(--navy);line-height:1.15}
+
+/* Hoja de ruta */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1;align-content:start}
+.st{border-radius:8px;border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.st .d{font-family:var(--fd);font-weight:600;font-size:30px;line-height:1;color:var(--lav2)}
+.st:first-child{background:var(--navy);border-color:var(--navy)}.st:first-child h3{color:#fff}.st:first-child p{color:var(--lav2)}.st:first-child .d{color:var(--lav)}
+.st h3{font-family:var(--fd);font-size:18px;font-weight:600;color:var(--navy);line-height:1.15}
+.st p{font-size:14px;color:var(--ink2);line-height:1.35}
+.meters{display:flex;flex-direction:column;gap:5px;margin-top:auto}
+.mt{display:grid;grid-template-columns:72px 1fr 40px;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.st:first-child .mt{color:var(--lav2)}
+.mt span:nth-child(2){height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.st:first-child .mt span:nth-child(2){background:rgba(255,255,255,.15)}
+.mt i{display:block;height:100%;width:0;border-radius:3px;transition:width .9s ease}
+.in .mt i{width:var(--w)}
+.mt.c i{background:var(--indigo)}.mt.k i{background:var(--orange)}
+.st:first-child .mt.c i{background:var(--lav)}
+.mt b{text-align:right;font-variant-numeric:tabular-nums;color:var(--navy)}
+.st:first-child .mt b{color:#fff}
+
+/* Uso del portal */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;background:var(--soft)}
+.kpi .v{font-family:var(--fd);font-weight:600;font-size:52px;line-height:1;letter-spacing:-.04em;color:var(--navy)}
+.kpi p{font-size:15px;color:var(--ink2)}
+.kpi.dk{background:var(--navy)}.kpi.dk .v{color:#fff}.kpi.dk p{color:var(--lav2)}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.slotc{border:1.5px dashed var(--lav2);border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.slotc h3{font-family:var(--fd);font-size:17px;font-weight:600;color:var(--navy)}
+.slotc p{font-size:14px;color:var(--muted)}
+.pend{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--or-ink);background:var(--or-soft);border-radius:999px;padding:3px 10px}
+
+/* Portada, índice, contraportada */
+.cover{background:var(--navy);color:#fff}
+.cover::before{display:none}
+.cover .cl{position:absolute;left:0;top:0;bottom:0;width:520px;padding:48px 52px;display:flex;flex-direction:column;justify-content:space-between}
+.cover h1{font-family:var(--fd);font-weight:600;font-size:62px;line-height:.98;letter-spacing:-.035em}
+.cover h1 i{font-style:normal;color:var(--lav)}
+.cover .sub{font-size:20px;color:var(--lav2);margin-top:16px}
+.cover .meta{font-size:14px;color:var(--lav2)}
+.cover .art{position:absolute;right:0;top:0;bottom:0;width:440px}
+.cover .ca,.cover .cb{position:absolute;width:300px;height:300px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;padding:0 46px}
+.cover .ca{left:10px;top:60px;background:var(--indigo)}
+.cover .cb{left:120px;top:240px;background:var(--orange);color:var(--navy);align-items:flex-end;text-align:right;mix-blend-mode:normal}
+.cover .ca b,.cover .cb b{font-family:var(--fd);font-weight:600;font-size:56px;line-height:1;letter-spacing:-.04em}
+.cover .ca span,.cover .cb span{font-size:16px;font-weight:600}
+.cover .cm{position:absolute;left:156px;top:282px;width:120px;height:58px;display:grid;place-items:center;font:700 12.5px var(--fb);letter-spacing:.08em;color:#fff;background:var(--navy);border-radius:999px}
+.toc-list{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.toc-r{display:grid;grid-template-columns:92px 1fr auto;gap:20px;align-items:center;border:0;border-radius:10px;padding:18px 22px;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.toc-r b{font-family:var(--fd);font-weight:600;font-size:54px;line-height:1;letter-spacing:-.04em}
+.toc-r h3{font-family:var(--fd);font-size:26px;font-weight:600;line-height:1.1;letter-spacing:-.015em}
+.toc-r p{font-size:15px;opacity:.85}
+.toc-r small{font-size:14px;font-weight:600;opacity:.85}
+.toc-r.t1{background:var(--indigo);color:#fff}.toc-r.t2{background:var(--orange);color:var(--navy)}.toc-r.t3{background:var(--navy);color:#fff}.toc-r.t4{background:var(--soft);color:var(--navy);padding:12px 22px}
+.toc-r.t4 b{font-size:30px}.toc-r.t4 h3{font-size:19px}
+.toc-r:hover{filter:brightness(1.06)}
+.back{background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%239d90fc' stroke-opacity='.2' stroke-width='1.2'%3E%3Cpath d='M0 0L120 120L240 0M0 240L120 120L240 240M60 60V180M180 60V180M60 180L0 240M180 60L240 0M120 0V60M120 180V240'/%3E%3C/g%3E%3C/svg%3E");background-size:200px 200px;color:#fff}
+.back::before{background:linear-gradient(var(--indigo) 50%,var(--orange) 50%)}
+.back .strip .pn{color:#fff}
+.back .h{color:#fff}.back .h i{color:var(--lav)}
+.back .body{justify-content:space-between;padding-bottom:34px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.back h3{font-family:var(--fd);font-size:18px;font-weight:600;color:var(--lav);margin-bottom:8px}
+.back p,.back li{font-size:15px;color:#dcd8ff;line-height:1.5}
+.back ul{margin:0;padding-left:18px}
+
+.sheet{position:fixed;inset:0;background:rgba(11,1,60,.45);display:grid;place-items:center;padding:16px;z-index:50}
+.sheet .card{background:var(--chrome);color:var(--chrome-ink);border-radius:10px;max-width:560px;width:100%;max-height:80vh;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:12px;font-size:16px}
+.sheet h2{font-family:var(--fd);font-size:22px;font-weight:600}
+.sheet ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.sheet .x{align-self:flex-end}
+
+
+/* ---------- Uso del portal (datos semanales) ---------- */
+.u-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;flex:1;min-height:0}
+.u-chart{display:flex;flex-direction:column;gap:8px}
+.u-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:190px;border-bottom:1px solid #d6d6dd;padding-top:22px}
+.u-b{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.u-b i{display:block;width:100%;max-width:46px;height:0;border-radius:4px 4px 0 0;background:var(--lav);transition:height .9s cubic-bezier(.2,.7,.2,1)}
+.u-b.pk i{background:var(--navy)}.u-b.lt i{background:var(--indigo)}
+.in .u-b i{height:var(--h)}
+.u-b b{position:absolute;bottom:calc(var(--h) + 4px);font-size:13.5px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.u-x{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.2}
+.u-tiles{display:flex;flex-direction:column;gap:10px}
+.u-t{border-radius:8px;background:var(--soft);padding:12px 16px;display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center}
+.u-t b{font-family:var(--fd);font-weight:600;font-size:36px;line-height:1;letter-spacing:-.03em;color:var(--navy);white-space:nowrap}
+.u-t p{font-size:14px;line-height:1.35;color:var(--ink2)}
+.u-t.dk{background:var(--navy)}.u-t.dk b{color:#fff}.u-t.dk p{color:var(--lav2)}
+.u-rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;align-content:start}
+.u-r{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.u-r .o{position:relative;width:92px;height:92px;flex:none}
+.u-r svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.u-r circle{fill:none;stroke-width:12}
+.u-r .tk3{stroke:var(--soft)}
+.u-r .v3{stroke:var(--lav);stroke-dasharray:0 100;transition:stroke-dasharray 1.1s cubic-bezier(.2,.7,.2,1)}
+.in .u-r .v3{stroke-dasharray:var(--p) 100}
+.u-r.a .v3{stroke:var(--navy)}.u-r.b .v3{stroke:var(--indigo)}
+.u-r .o b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fd);font-weight:600;font-size:23px;color:var(--navy);letter-spacing:-.02em}
+.u-r p{font-size:13.5px;line-height:1.25;color:var(--ink2)}
+.u-r.a p{color:var(--navy);font-weight:600}
+.u-pay{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.u-pay .big{display:flex;align-items:baseline;gap:10px}
+.u-pay .big b{flex:none;font-family:var(--fd);font-weight:600;font-size:44px;line-height:1;letter-spacing:-.03em;color:var(--navy)}
+.u-pay .big span{font-size:14px;color:var(--ink2);line-height:1.3}
+.u-mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:92px;border-bottom:1px solid #d6d6dd;padding-top:18px}
+.u-mini .u-b i{max-width:30px;background:var(--lav)}
+.u-mini .u-b.lo i{background:var(--lav2)}
+.u-mini .u-b b{font-size:12px}
+.u-mx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;font-size:11.5px;color:var(--muted);text-align:center}
+.u-note{font-size:12.5px;color:var(--muted);line-height:1.35}
+.u-key{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border:2px solid var(--orange);border-radius:8px;padding:10px 16px;background:#fff8ec}
+.u-key .s{width:38px;height:38px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:var(--navy)}
+.u-key .kl{font-size:12px;font-weight:700;letter-spacing:.06em;color:#8a5200}
+.u-key p{font-size:15px;color:var(--ink2);line-height:1.35}
+.u-key p b{color:var(--navy)}
+.static .u-b i,.static .u-r .v3{transition:none}
+@media (prefers-reduced-motion:reduce){.u-b i,.u-r .v3{transition:none}}
+@media (max-width:699px){
+  .u-grid{grid-template-columns:1fr!important}
+  .u-bars{gap:5px;height:170px}.u-x{gap:5px;font-size:11px}.u-b b{font-size:11.5px}
+  .u-t{grid-template-columns:96px 1fr}.u-t b{font-size:30px}
+  .u-rings{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+/* ---------- Detalles del Portal Cliente ---------- */
+.pat{background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%239d90fc' stroke-opacity='.2' stroke-width='1.2'%3E%3Cpath d='M0 0L120 120L240 0M0 240L120 120L240 240M60 60V180M180 60V180M60 180L0 240M180 60L240 0M120 0V60M120 180V240'/%3E%3C/g%3E%3C/svg%3E");background-size:200px 200px}
+u.or{text-decoration:none;background:linear-gradient(var(--orange),var(--orange)) 0 100%/100% 5px no-repeat;padding-bottom:4px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--lav)}
+/* Portada estilo portal */
+.cover.pv{background:#f6f6f8;color:var(--navy)}
+.pv .pbar{position:absolute;left:0;right:0;top:0;height:54px;background:#fff;border-bottom:1px solid #e6e6ec;display:flex;align-items:center;justify-content:space-between;padding:0 34px;z-index:2}
+.pv .pbar span{font-size:14px;color:var(--ink2);display:inline-flex;gap:8px;align-items:center}
+.pv .hero{position:absolute;left:0;right:0;top:54px;height:330px;border-radius:0 0 50% 50%/0 0 64px 64px;padding:40px 60px 0;color:#fff}
+.pv .hero h1{font-family:var(--fd);font-weight:600;font-size:54px;line-height:1.02;letter-spacing:-.035em;margin-top:14px;max-width:640px}
+.pv .hero .sub{font-size:19px;color:#c9c6e0;margin-top:16px;max-width:560px}
+.pv .pcard{position:absolute;left:60px;top:322px;width:420px;background:#e3e0f7;border-radius:16px;padding:20px 26px;box-shadow:0 10px 26px rgba(11,1,60,.12)}
+.pv .pcard .eb{font-size:12.5px;font-weight:600;letter-spacing:.12em;color:#4b4775;display:flex;gap:8px;align-items:center}
+.pv .pcard b{display:block;font-family:var(--fd);font-weight:600;font-size:24px;letter-spacing:.02em;margin-top:8px;color:var(--navy)}
+.pv .duo{position:absolute;right:56px;top:330px;display:flex;gap:12px}
+.pv .duo div{width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(11,1,60,.14)}
+.pv .duo b{font-family:var(--fd);font-weight:600;font-size:46px;line-height:1;letter-spacing:-.04em}
+.pv .duo span{font-size:14px;font-weight:600}
+.pv .duo .d1{background:var(--indigo);color:#fff}.pv .duo .d2{background:var(--orange);color:var(--navy)}
+.pv .meta{position:absolute;left:60px;bottom:26px;font-size:14px;color:var(--muted)}
+.pv .wa{position:absolute;right:30px;bottom:22px;display:flex;align-items:center;gap:10px}
+.pv .wa span{background:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;box-shadow:0 2px 8px rgba(11,1,60,.1)}
+.pv .wa i{width:44px;height:44px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+/* Maqueta hoy vs propuesta */
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0}
+.mkc{display:flex;flex-direction:column;gap:8px;min-height:0}
+.mkc .lab{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.mkc .lab em{font-style:normal;border-radius:999px;padding:3px 10px}
+.mkc.hoy .lab em{background:#ececef;color:var(--ink2)}.mkc.pro .lab em{background:var(--indigo);color:#fff}
+.scr{border:1px solid #dedee6;border-radius:12px;overflow:hidden;background:#f6f6f8;box-shadow:0 6px 18px rgba(11,1,60,.08);flex:1;display:flex;flex-direction:column}
+.scr .tb{height:26px;background:#fff;border-bottom:1px solid #ececef;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.scr .tb img{height:12px}.scr .tb span{font-size:10.5px;color:var(--muted)}
+.scr .hh{padding:12px 16px 26px;border-radius:0 0 50% 50%/0 0 18px 18px;color:#fff}
+.scr .hh small{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--lav);font-weight:600}
+.scr .hh b{display:block;font-family:var(--fd);font-size:19px;font-weight:600;margin-top:4px}
+.scr .bd{padding:10px 14px 12px;display:flex;flex-direction:column;gap:7px}
+.scr .st2{font-family:var(--fd);font-size:14px;font-weight:600;color:var(--navy)}
+.pc{background:#fff;border-radius:10px;border:1px solid #ececef;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ink2);position:relative}
+.pc .t1{font-size:10.5px;color:var(--muted)}
+.pc .t2{font-weight:600;color:var(--navy);font-size:12.5px;line-height:1.25}
+.pc .urg{position:absolute;right:12px;top:10px;font-size:11px;color:#d13438;font-weight:600}
+.pc .urg::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#d13438;margin-right:5px;vertical-align:1px}
+.tl{display:flex;align-items:center;gap:0;margin:2px 0}
+.tl i{width:10px;height:10px;border-radius:50%;background:#d9d6f5;flex:none}.tl i.on{background:var(--indigo)}.tl i.now{background:#fff;border:3px solid var(--indigo);width:13px;height:13px}
+.tl s{flex:1;height:2px;background:#d9d6f5;text-decoration:none}.tl s.on{background:var(--indigo)}
+.tlx{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted)}
+.row2{display:flex;justify-content:space-between;gap:8px;font-size:11px}
+.row2 b{color:var(--navy)}
+.team{display:flex;align-items:center;gap:8px}
+.team .av{width:24px;height:24px;border-radius:50%;background:var(--lav2);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--navy)}
+.team .btn{margin-left:auto;background:var(--indigo);color:#fff;border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:600}
+.nb{position:absolute;left:-9px;top:-9px;width:19px;height:19px;border-radius:50%;background:var(--orange);color:var(--navy);font:700 10.5px/19px var(--fb);text-align:center}
+.mkn{font-size:12.5px;color:var(--muted)}
+@media (max-width:699px){
+  .cover.pv{min-height:720px}
+  .pv .pbar{padding:0 18px}
+  .pv .hero{height:380px;padding:30px 24px 0}.pv .hero h1{font-size:38px}.pv .hero .sub{font-size:16px}
+  .pv .pcard{left:18px;right:18px;width:auto;top:400px}
+  .pv .duo{left:18px;right:18px;top:520px;justify-content:center}.pv .duo div{width:120px;height:120px}.pv .duo b{font-size:36px}
+  .pv .meta{left:24px;bottom:20px}.pv .wa span{display:none}
+  .mk{grid-template-columns:1fr}
+}
+
+
+/* Portada: los círculos como protagonistas */
+.cover.v2 .lg{position:absolute;left:48px;top:40px;width:104px;height:auto}
+.cover.v2 .tt{position:absolute;left:48px;bottom:84px}
+.cover.v2 .tt p{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+.cover.v2 .tt h1{font-family:var(--fd);font-weight:600;font-size:52px;line-height:1;letter-spacing:-.035em;margin-top:8px}
+.cover.v2 .dt{position:absolute;left:48px;bottom:40px;font-size:14px;color:var(--lav2)}
+.cover.v2 .vn{position:absolute;right:40px;top:40px;width:560px;height:520px}
+.cover.v2 .ca,.cover.v2 .cb{position:absolute;width:330px;height:330px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;padding:0 54px}
+.cover.v2 .ca{left:0;top:0;background:var(--indigo);color:#fff}
+.cover.v2 .cb{top:auto;left:auto;right:0;bottom:0;background:var(--orange);color:var(--navy);align-items:flex-end;text-align:right}
+.cover.v2 .ca b,.cover.v2 .cb b{font-family:var(--fd);font-weight:600;font-size:72px;line-height:1;letter-spacing:-.04em}
+.cover.v2 .ca span,.cover.v2 .cb span{font-size:19px;font-weight:600;margin-top:4px}
+.cover.v2 .cm{position:absolute;left:216px;top:236px;width:136px;height:58px;border-radius:999px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 13.5px var(--fb);letter-spacing:.08em}
+@media (max-width:699px){
+  .cover.v2{min-height:640px}
+  .cover.v2 .lg{left:24px;top:24px;width:90px}
+  .cover.v2 .vn{right:auto;left:50%;top:80px;transform:translateX(-50%) scale(.7);transform-origin:top center}
+  .cover.v2 .tt{left:24px;bottom:70px}.cover.v2 .tt h1{font-size:40px}
+  .cover.v2 .dt{left:24px;bottom:28px}
+}
+
+
+/* Portada: cubos de línea como en la marca */
+.cover.cv{background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%239d90fc' stroke-opacity='.2' stroke-width='1.2'%3E%3Cpath d='M0 0L120 120L240 0M0 240L120 120L240 240M60 60V180M180 60V180M60 180L0 240M180 60L240 0M120 0V60M120 180V240'/%3E%3C/g%3E%3C/svg%3E");background-size:200px 200px}
+.cover.cv .cubes{position:absolute;inset:0;width:100%;height:100%}
+.cover.cv .cl{z-index:1;width:640px}
+.cover.cv .ey{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);margin-bottom:16px}
+.cover.cv h1{font-size:68px;line-height:1;letter-spacing:-.04em}
+.cover.cv h1 span{color:var(--lav2)}
+.cover.cv .sub{font-size:20px;margin-top:20px;max-width:460px}
+@media (max-width:699px){.cover.cv .cl{width:100%}.cover.cv h1{font-size:44px}.cover.cv .sub{font-size:17px}.cover.cv{min-height:560px}.cover.cv .cubes{height:340px}}
+
+
+/* Portada: mosaico (versión más azul) */
+.cover.ca2{background:linear-gradient(180deg,#fff 0%,#eeeefc 100%);color:var(--navy)}
+.cover.ca2::before{display:block;background:var(--indigo)}
+.ca2 .lt{position:absolute;left:10px;top:0;bottom:0;width:470px;padding:40px 30px 36px 46px;display:flex;flex-direction:column;justify-content:space-between}
+.ca2 h1{font-family:var(--fd);font-weight:600;font-size:60px;line-height:.98;letter-spacing:-.035em;color:var(--navy)}
+.ca2 h1 i{font-style:normal;color:var(--indigo);display:block;font-size:40px;margin-bottom:10px}
+.ca2 .sub{font-size:20px;color:var(--indigo);font-weight:600;margin-top:16px}
+.ca2 .meta{font-size:14px;color:var(--ink2);max-width:36ch}
+.ca2 .mos{position:absolute;right:36px;top:36px;bottom:36px;width:420px;display:grid;gap:8px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}
+.ca2 .bk{position:relative;border-radius:4px;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.ca2 .bk svg{width:34px;height:34px}
+.ca2 .bk .t{font-family:var(--fd);font-weight:600;font-size:19px;line-height:1.15}
+.ca2 .bk .n{font-family:var(--fd);font-weight:600;font-size:44px;line-height:1;letter-spacing:-.03em}
+.ca2 .bk .s{font-size:13px}
+.ca2 .cut::after{content:"";position:absolute;right:0;top:0;width:38%;aspect-ratio:1;background:rgba(255,255,255,.14);clip-path:polygon(100% 0,0 0,100% 100%)}
+.ca2 .cutb::after{content:"";position:absolute;left:0;bottom:0;width:34%;aspect-ratio:1;background:rgba(11,1,60,.25);clip-path:polygon(0 0,0 100%,100% 100%)}
+.ca2 .b-navy{background:var(--navy)}.ca2 .b-ind{background:var(--indigo)}.ca2 .b-deep{background:var(--deep)}
+.ca2 .b-ind2{background:#3537b8}.ca2 .b-lav{background:var(--lav)}.ca2 .b-or{background:var(--orange);color:var(--navy)}
+@media (max-width:699px){
+  .ca2 .lt{position:relative;left:auto;width:100%;padding:28px 24px;gap:22px}
+  .ca2 h1{font-size:40px}.ca2 h1 i{font-size:28px}
+  .ca2 .mos{position:relative;right:auto;top:auto;bottom:auto;width:auto;height:340px;margin:0 18px 22px 24px}
+}
+
+.static .bar .tr b,.static .rg .v,.static .donut .sg,.static .bfr b,.static .vt .dots i,.static .mt i{transition:none}
+
+@media (max-width:699px){
+  .stage{display:block;overflow-y:auto;overflow-x:hidden;padding:8px max(12px,env(safe-area-inset-left)) 12px}
+  .book,.book.single{position:relative;left:auto;top:auto;width:100%;height:auto;transform:none!important}
+  .slot.l{position:relative;width:100%;height:auto;left:0}
+  .leaf{width:100%;height:auto}
+  .page{width:100%;height:auto;border-radius:8px}
+  .page::before{width:6px}
+  .strip{position:relative;left:auto;padding:0 18px 0 24px}
+  .body{position:relative;inset:auto;padding:4px 18px 0 24px}
+  .h{font-size:27px}.lead{font-size:15.5px}
+  .sep .in-s{position:relative;padding:32px 24px;gap:28px;min-height:520px}
+  .sep .big{font-size:96px}.sep h2{font-size:42px}.sep .sub{font-size:17px}
+  .sep .facts{grid-template-columns:1fr}.sep .f b{font-size:38px}
+  .donut-w{grid-template-columns:1fr;justify-items:center}.dleg{width:100%}
+  .rk,.cards,.venn,.road,.three,.kpis,.g4{grid-template-columns:1fr}
+  .hero-r{grid-template-columns:110px 1fr}.hero-r .rg{width:110px;height:110px}.hero-r .rg b{font-size:30px}.hero-r h3{font-size:20px}
+  .smalls{grid-template-columns:1fr}
+  .qgrid{grid-template-columns:1fr}.q.big{grid-column:auto;font-size:19px}
+  .ideas{grid-template-columns:1fr 1fr}
+  .bfr{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 36px;row-gap:2px}
+  .bfr .nm{grid-column:1/-1;grid-row:1;font-size:14px}
+  .bf-leg{font-size:13px}
+  .bar{--lw:118px!important}
+  .cover .cl{position:relative;width:100%;padding:32px 24px;gap:24px}.cover h1{font-size:42px}
+  .cover .art{position:relative;width:100%;height:330px}
+  .cover .ca,.cover .cb{width:210px;height:210px;padding:0 30px}.cover .ca{left:8%;top:10px}.cover .cb{left:auto;right:8%;top:110px}.cover .cm{display:none}
+  .cover .ca b,.cover .cb b{font-size:42px}
+  .toc-r{grid-template-columns:60px 1fr;padding:14px 16px}.toc-r b{font-size:38px}.toc-r h3{font-size:20px}.toc-r small{grid-column:2}
+  .back .body{gap:24px}
+  .arrow{display:none}
+  .th{width:auto}.th .mini{display:none}.th small{display:block;padding:8px 12px;border:1px solid var(--chrome-line);border-radius:999px;background:var(--chrome)}.th[aria-current=true]{border-color:transparent}.th[aria-current=true] small{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+  .foot{padding-bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bar .tr b,.rg .v,.donut .sg,.bfr b,.vt .dots i,.mt i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div><b>Portal Cliente: qué arreglar</b> <span id="where"></span></div>
+  <div class="tools">
+    <button class="ib" id="view" type="button" aria-pressed="false" title="Ver una página a la vez" aria-label="Ver una página a la vez"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1.5"/></svg></button>
+    <button class="ib" id="snd" type="button" aria-pressed="false" title="Activar sonido de página" aria-label="Activar sonido de página"><svg id="snd-i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg></button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <button class="arrow prev" id="prev" type="button" aria-label="Página anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="book" id="book"><div class="slot l" id="sl"></div><div class="slot r" id="sr"></div></div>
+  <button class="arrow next" id="next" type="button" aria-label="Página siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</main>
+
+<nav class="thumbs" id="thumbs" aria-label="Índice de páginas"></nav>
+
+<div class="sheet" id="sheet" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="sheet-t"><button class="ib x" id="sheet-x" type="button" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="sheet-t"></h2><div id="sheet-b"></div></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<!-- ================= PÁGINAS =================
+  Clases de color: cli = Clientes (índigo), cap = Capitanes (naranja), mix = La mezcla (azul marino).
+  data-nm = nombre corto en las miniaturas. -->
+<div id="store">
+<article class="page cover ca2" data-nm="Portada">
+  <div class="lt">
+    <img src="recursos/logo-azul.svg" alt="Lexy" style="width:120px;height:auto">
+    <div>
+      <h1><i>»</i>Portal Cliente: qué arreglar</h1>
+      <p class="sub">Diagnóstico diciembre 2026</p>
+    </div>
+    <p class="meta">Lo que nos dijeron 87 clientes y los capitanes de cada servicio, y qué haremos con eso.</p>
+  </div>
+  <div class="mos">
+    <div class="bk b-navy cut" style="grid-column:span 2;grid-row:span 2"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></g></svg><span class="t">Renegociación</span></div>
+    <div class="bk b-or"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg></div>
+    <div class="bk b-lav"></div>
+    <div class="bk b-deep cutb" style="grid-row:span 2"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l7 7M10 7l7 7M11.5 5.5l-4 4M18.5 12.5l-4 4M12 12l-8 8"/></g></svg><span class="t">Litigios</span></div>
+    <div class="bk b-ind cut" style="grid-column:span 2"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></g></svg><span class="t">Liquidación</span></div>
+    <div class="bk b-ind2"><span class="n">87</span><span class="s">clientes</span></div>
+    <div class="bk b-navy cutb"><span class="n">5</span><span class="s">capitanes</span></div>
+  </div>
+</article>
+
+<article class="page mix" data-nm="Índice">
+  <div class="strip"><span class="pt">ÍNDICE</span><span class="pn">2</span></div>
+  <div class="body" style="padding-bottom:30px">
+    <h2 class="h"><i>»</i>Tres partes, dos voces</h2>
+    <div class="toc-list">
+      <button class="toc-r t1" data-go="3"><b>01</b><div><h3>Clientes</h3><p>Cómo evalúan el portal, qué piden y en sus palabras.</p></div><small>pág. 3</small></button>
+      <button class="toc-r t2" data-go="7"><b>02</b><div><h3>Capitanes</h3><p>Qué creen que necesita el cliente y qué les cuesta comunicar.</p></div><small>pág. 7</small></button>
+      <button class="toc-r t3" data-go="10"><b>03</b><div><h3>La mezcla</h3><p>Dónde coinciden, el punto ciego y la hoja de ruta.</p></div><small>pág. 10</small></button>
+      <button class="toc-r t4" data-go="15"><b>+</b><div><h3>Anexo: uso del portal</h3></div><small>págs. 15 y 16</small></button>
+    </div>
+  </div>
+</article>
+
+<article class="page sep cli" data-nm="Parte 1">
+  <div class="deco" aria-hidden="true"></div>
+  <div class="in-s">
+    <span class="big">01</span>
+    <div><h2><u class="or">Clientes</u></h2><p class="sub">87 clientes respondieron entre el 19 de noviembre y el 8 de diciembre. 7 de cada 10 lo hicieron los dos primeros días.</p></div>
+    <div class="facts">
+      <div class="f"><b><span class="cnt" data-to="58">58</span>%</b><span>evalúa el portal Excelente o Muy buena</span></div>
+      <div class="f"><b><span class="cnt" data-to="48">48</span>%</b><span>quiere saber en qué va su caso</span></div>
+      <div class="f"><b><span class="cnt" data-to="32">32</span>%</b><span>pide contacto con su abogado o ejecutivo</span></div>
+    </div>
+  </div>
+  <span class="pn2">3</span>
+</article>
+
+<article class="page cli" data-nm="Evaluación">
+  <div class="strip"><span class="pt">PARTE 1 · CLIENTES</span><span class="pn">4</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>Les gusta el portal. Los menos conformes piden hablar con alguien.</h2>
+    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:34px">
+      <div>
+        <p class="lbl" style="margin-bottom:12px">¿Cómo evalúas el portal? · 86 respuestas</p>
+        <div class="donut-w">
+          <div class="donut" role="img" aria-label="58% Excelente o Muy buena, 33% Buena, 9% Regular o Muy mala"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="sg" style="--i:0" cx="50" cy="50" r="42" pathLength="100" stroke="var(--navy)" stroke-dasharray="29.43 70.57" stroke-dashoffset="0.00"><title>Excelente: 26 personas (30%)</title></circle><circle class="sg" style="--i:1" cx="50" cy="50" r="42" pathLength="100" stroke="var(--indigo)" stroke-dasharray="27.11 72.89" stroke-dashoffset="-30.23"><title>Muy buena: 24 personas (28%)</title></circle><circle class="sg" style="--i:2" cx="50" cy="50" r="42" pathLength="100" stroke="var(--lav2)" stroke-dasharray="31.76 68.24" stroke-dashoffset="-58.14"><title>Buena: 28 personas (33%)</title></circle><circle class="sg" style="--i:3" cx="50" cy="50" r="42" pathLength="100" stroke="var(--orange)" stroke-dasharray="7.34 92.66" stroke-dashoffset="-90.70"><title>Regular: 7 personas (8%)</title></circle><circle class="sg" style="--i:4" cx="50" cy="50" r="42" pathLength="100" stroke="#8a5200" stroke-dasharray="0.40 99.60" stroke-dashoffset="-98.84"><title>Muy mala: 1 personas (1%)</title></circle></svg><div class="ctr"><b><span class="cnt" data-to="58">58</span>%</b><span>Excelente o Muy buena</span></div></div>
+          <div class="dleg"><div><i style="background:var(--navy)"></i><span>Excelente</span><b>30%<small>26</small></b></div><div><i style="background:var(--indigo)"></i><span>Muy buena</span><b>28%<small>24</small></b></div><div><i style="background:var(--lav2)"></i><span>Buena</span><b>33%<small>28</small></b></div><div><i style="background:var(--orange)"></i><span>Regular</span><b>8%<small>7</small></b></div><div><i style="background:#8a5200"></i><span>Muy mala</span><b>1%<small>1</small></b></div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <p class="lbl">Piden contacto con su abogado o ejecutivo</p>
+        <div class="bars" style="--lw:172px"><div class="bar "><span class="nm">Excelente o Muy buena</span><span class="tr"><b style="--w:24%"></b></span><span class="vl">24%</span></div><div class="bar "><span class="nm">Buena</span><span class="tr"><b style="--w:36%"></b></span><span class="vl">36%</span></div><div class="bar wr"><span class="nm">Regular o Muy mala</span><span class="tr"><b style="--w:62%"></b></span><span class="vl">62%</span></div></div>
+        <p class="lbl" style="margin-top:6px">Piden saber en qué va su caso</p>
+        <div class="bars" style="--lw:172px"><div class="bar "><span class="nm">Excelente o Muy buena</span><span class="tr"><b style="--w:40%"></b></span><span class="vl">40%</span></div><div class="bar "><span class="nm">Buena</span><span class="tr"><b style="--w:57%"></b></span><span class="vl">57%</span></div><div class="bar wr"><span class="nm">Regular o Muy mala</span><span class="tr"><b style="--w:62%"></b></span><span class="vl">62%</span></div></div>
+        <p class="note">Grupos de 50, 28 y 8 personas. El último es chico: 5 de 8.</p>
+      </div>
+    </div>
+    <div class="key"><span class="star"><svg width="22" height="22" aria-hidden="true"><use href="#i-star"/></svg></span><div><p class="kl">LO QUE SE VE</p><p>Mientras peor evalúan el portal, más piden saber de su caso y hablar con quien lo lleva. Nadie que evaluó Buena o menos dijo “está todo bien”.</p></div></div>
+    <div class="foot"><span>Fuente: encuesta a clientes del Portal (87 respuestas, 86 evaluaron).</span><button class="more" type="button" data-more="b4">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page cli" data-nm="Qué piden">
+  <div class="strip"><span class="pt">PARTE 1 · CLIENTES</span><span class="pn">5</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>Lo que más piden: saber en qué va su caso</h2>
+    <p class="lead">% de los 87 clientes que lo menciona. Cada uno puede pedir varias cosas, por eso no suman 100%.</p>
+    <div class="rk"><div><div class="hero-r"><span class="rg c0" role="img" aria-label="Saber en qué va su caso: 48%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk2" cx="50" cy="50" r="42" pathLength="100"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="--p:48.3"/></svg><b>48%</b></span><div><h3>Saber en qué va su caso</h3><p>42 de 87 clientes. Etapa, avances y la fecha del último movimiento.</p></div></div><div class="hero-r"><span class="rg c1" role="img" aria-label="Contacto con su abogado o ejecutivo: 32%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk2" cx="50" cy="50" r="42" pathLength="100"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="--p:32.2"/></svg><b>32%</b></span><div><h3>Contacto con su abogado o ejecutivo</h3><p>28 de 87 clientes. Quién lleva el caso, cómo hablarle y aviso si cambia.</p></div></div></div><div class="smalls"><div class="sm"><span class="rg " role="img" aria-label="Plazos y próximos pasos: 22%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk2" cx="50" cy="50" r="42" pathLength="100"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="--p:21.8"/></svg><b>22%</b></span><p>Plazos y próximos pasos</p></div><div class="sm"><span class="rg " role="img" aria-label="Orientación y preguntas frecuentes: 17%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk2" cx="50" cy="50" r="42" pathLength="100"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="--p:17.2"/></svg><b>17%</b></span><p>Orientación y preguntas frecuentes</p></div><div class="sm"><span class="rg " role="img" aria-label="Escritos y demandas explicados: 15%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk2" cx="50" cy="50" r="42" pathLength="100"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="--p:14.9"/></svg><b>15%</b></span><p>Escritos y demandas explicados</p></div><div class="sm"><span class="rg " role="img" aria-label="Avisos más seguido: 14%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk2" cx="50" cy="50" r="42" pathLength="100"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="--p:13.8"/></svg><b>14%</b></span><p>Avisos más seguido</p></div><div class="sm"><span class="rg " role="img" aria-label="Acceso más fácil: WhatsApp, app: 10%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk2" cx="50" cy="50" r="42" pathLength="100"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="--p:10.3"/></svg><b>10%</b></span><p>Acceso más fácil: WhatsApp, app</p></div><div class="sm"><span class="rg " role="img" aria-label="Documentos y vencimientos: 7%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk2" cx="50" cy="50" r="42" pathLength="100"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="--p:6.9"/></svg><b>7%</b></span><p>Documentos y vencimientos</p></div><div class="sm"><span class="rg " role="img" aria-label="Pagos y montos: 6%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk2" cx="50" cy="50" r="42" pathLength="100"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="--p:5.7"/></svg><b>6%</b></span><p>Pagos y montos</p></div><div class="sm"><span class="rg mute" role="img" aria-label="Nada que agregar, conforme: 9%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk2" cx="50" cy="50" r="42" pathLength="100"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="--p:9.2"/></svg><b>9%</b></span><p>Nada que agregar, conforme</p></div></div></div>
+    <div class="foot"><span>Fuente: encuesta a clientes. Respuestas abiertas leídas y agrupadas una por una.</span><button class="more" type="button" data-more="b5">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page cli" data-nm="En sus palabras">
+  <div class="strip"><span class="pt">PARTE 1 · CLIENTES</span><span class="pn">6</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>En sus palabras</h2>
+    <div class="qgrid">
+      <p class="q big"><span class="tag">EN QUÉ VA SU CASO</span>La información está con hartas semanas de desfase a mi última actualización. Sin embargo, la creación del portal está perfecta.<small>Cliente · evaluó Buena</small></p>
+      <p class="q "><span class="tag">CONTACTO</span>Que avisen cuando cambia el ejecutivo. He tenido 4 y me entero solo al hablarle yo.<small>Cliente · evaluó Muy buena</small></p>
+      <p class="q "><span class="tag">CONTACTO</span>Me gustaría que mi abogado conteste más fluido. Estuve meses sin tener una actualización de mi caso.<small>Cliente · evaluó Regular</small></p>
+      <p class="q "><span class="tag">PLAZOS</span>El flujo completo del caso, mostrando cada etapa y su duración aproximada.<small>Cliente · evaluó Buena</small></p>
+      <p class="q "><span class="tag">ESCRITOS</span>Saber cómo van las causas, pero en términos simples y no como lectura para un abogado.<small>Cliente · evaluó Muy buena</small></p>
+    </div>
+    <div class="foot"><span>Fuente: respuestas abiertas de la encuesta a clientes.</span><button class="more" type="button" data-more="b6">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page sep cap" data-nm="Parte 2">
+  <div class="deco" aria-hidden="true"></div>
+  <div class="in-s">
+    <span class="big">02</span>
+    <div><h2><u class="or" style="background-image:linear-gradient(var(--navy),var(--navy))">Capitanes</u></h2><p class="sub">5 capitanes de servicio respondieron el 24 de noviembre: 2 de Litigios, 2 de Liquidación y 1 de Renegociación.</p></div>
+    <div class="facts">
+      <div class="f"><b>5 de 5</b><span>quiere mostrar próximos pasos y plazos</span></div>
+      <div class="f"><b>5 de 5</b><span>agregaría una línea de tiempo</span></div>
+      <div class="f"><b>0 de 5</b><span>marcó “quién lleva mi caso”</span></div>
+    </div>
+  </div>
+  <span class="pn2">7</span>
+</article>
+
+<article class="page cap" data-nm="Votos capitanes">
+  <div class="strip"><span class="pt">PARTE 2 · CAPITANES</span><span class="pn">8</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>Para ellos, lo primero es el camino: pasos y plazos</h2>
+    <p class="lead">Cada punto es un capitán que marcó esa opción.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
+      <div><p class="lbl" style="margin-bottom:12px">Qué necesita saber el cliente</p>
+      <div class="votes"><div class="vt hi" title="Próximos pasos y plazos: 5 de 5"><span>Próximos pasos y plazos</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="on" style="--d:4"></i></span><b>5</b></div><div class="vt hi" title="En qué etapa va su caso: 4 de 5"><span>En qué etapa va su caso</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="" style="--d:4"></i></span><b>4</b></div><div class="vt " title="Documentos que faltan: 2 de 5"><span>Documentos que faltan</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>2</b></div><div class="vt " title="Qué significa un escrito: 1 de 5"><span>Qué significa un escrito</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>1</b></div><div class="vt " title="Pagos y cuotas: 1 de 5"><span>Pagos y cuotas</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>1</b></div><div class="vt " title="Qué pasa al terminar: 1 de 5"><span>Qué pasa al terminar</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>1</b></div><div class="vt z" title="Quién lleva su caso: 0 de 5"><span>Quién lleva su caso</span><span class="dots" aria-hidden="true"><i class="" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>0</b></div></div></div>
+      <div><p class="lbl" style="margin-bottom:12px">Qué agregarían al portal</p>
+      <div class="votes"><div class="vt hi" title="Línea de tiempo con plazos: 5 de 5"><span>Línea de tiempo con plazos</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="on" style="--d:4"></i></span><b>5</b></div><div class="vt " title="Avisos automáticos: 3 de 5"><span>Avisos automáticos</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>3</b></div><div class="vt " title="Bitácora de gestiones: 3 de 5"><span>Bitácora de gestiones</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>3</b></div><div class="vt " title="Preguntas frecuentes: 3 de 5"><span>Preguntas frecuentes</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>3</b></div><div class="vt " title="Documentos a reunir: 1 de 5"><span>Documentos a reunir</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>1</b></div><div class="vt " title="Glosario simple: 1 de 5"><span>Glosario simple</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>1</b></div><div class="vt " title="Mensajería en el portal: 1 de 5"><span>Mensajería en el portal</span><span class="dots" aria-hidden="true"><i class="on" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i></span><b>1</b></div></div></div>
+    </div>
+    <div class="foot"><span>Fuente: encuesta a capitanes de servicio (5 respuestas).</span><button class="more" type="button" data-more="b8">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page cap" data-nm="Qué les cuesta">
+  <div class="strip"><span class="pt">PARTE 2 · CAPITANES</span><span class="pn">9</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>Lo que más les cuesta comunicar: la espera</h2>
+    <div class="cards">
+      <div class="cd"><small>LITIGIOS</small><h3>Los periodos sin movimiento</h3><p>“El cliente no comprende la espera o la causa de la inactividad. La información solo llega por WhatsApp, cuando el cliente pregunta.”</p></div>
+      <div class="cd"><small>LIQUIDACIÓN</small><h3>Avances cuando no hay avances</h3><p>“Muchas veces no hay nada que informar y lamentablemente solo queda esperar.”</p></div>
+      <div class="cd"><small>LIQUIDACIÓN</small><h3>Las mismas preguntas una y otra vez</h3><p>Descuentos por planilla, cuenta RUT bloqueada. Propone un asistente que responda primero.</p></div>
+      <div class="cd"><small>RENEGOCIACIÓN</small><h3>Clientes que no entienden lo contratado</h3><p>“Llega el cliente al servicio sin comprender el servicio que contrató”, ni por qué piden documentos.</p></div>
+    </div>
+    <p class="lbl">Sus ideas</p>
+    <div class="ideas">
+      <div class="idea"><b>Fecha de actualización</b>Para que el caso no se sienta estático.</div>
+      <div class="idea"><b>Botones por etapa</b>Subir documentos o enviar la ficha desde ahí.</div>
+      <div class="idea"><b>Escritos explicados</b>Una explicación breve de cada resolución.</div>
+      <div class="idea"><b>Aviso de vencimiento</b>Automático cuando vence un documento.</div>
+    </div>
+    <div class="foot"><span>Fuente: preguntas abiertas de la encuesta a capitanes.</span><button class="more" type="button" data-more="b9">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page sep mix" data-nm="Parte 3">
+  <div class="deco2" aria-hidden="true"></div><div class="deco" aria-hidden="true"></div>
+  <div class="in-s">
+    <span class="big">03</span>
+    <div><h2>La <u class="or">mezcla</u></h2><p class="sub">Ponemos las dos voces lado a lado: dónde coinciden, qué ve solo cada uno y qué hacemos primero.</p></div>
+    <div class="facts">
+      <div class="f"><b>3</b><span>temas en que coinciden</span></div>
+      <div class="f"><b>32% vs 0%</b><span>el punto ciego: contacto con quien lleva el caso</span></div>
+      <div class="f"><b>6</b><span>pasos en la hoja de ruta</span></div>
+    </div>
+  </div>
+  <span class="pn2">10</span>
+</article>
+
+<article class="page mix" data-nm="Lado a lado">
+  <div class="strip"><span class="pt">PARTE 3 · LA MEZCLA</span><span class="pn">11</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>Lado a lado: coinciden en casi todo, salvo un punto ciego</h2>
+    <div class="bf-leg"><span style="color:var(--indigo)"><i style="background:var(--indigo)"></i>Clientes que lo piden</span><span style="color:var(--or-ink)">Capitanes que lo marcan<i style="background:var(--orange)"></i></span></div>
+    <div class="bf"><div class="bfr" title="Saber en qué va su caso: clientes 48%, capitanes 80%"><span class="cv">48%</span><span class="lt"><b style="--c:48%"></b></span><span class="nm">Saber en qué va su caso</span><span class="rt"><b style="--k:80%"></b></span><span class="kv">80%</span></div><div class="bfr" title="Plazos y próximos pasos: clientes 22%, capitanes 100%"><span class="cv">22%</span><span class="lt"><b style="--c:22%"></b></span><span class="nm">Plazos y próximos pasos</span><span class="rt"><b style="--k:100%"></b></span><span class="kv">100%</span></div><div class="bfr blind" title="Contacto con su abogado o ejecutivo: clientes 32%, capitanes 0%"><span class="cv">32%</span><span class="lt"><b style="--c:32%"></b></span><span class="nm">Contacto con su abogado o ejecutivo</span><span class="rt"><b style="--k:0%"></b></span><span class="kv">0%</span></div><div class="bfr" title="Preguntas frecuentes y orientación: clientes 17%, capitanes 60%"><span class="cv">17%</span><span class="lt"><b style="--c:17%"></b></span><span class="nm">Preguntas frecuentes y orientación</span><span class="rt"><b style="--k:60%"></b></span><span class="kv">60%</span></div><div class="bfr" title="Avisos más seguido: clientes 14%, capitanes 60%"><span class="cv">14%</span><span class="lt"><b style="--c:14%"></b></span><span class="nm">Avisos más seguido</span><span class="rt"><b style="--k:60%"></b></span><span class="kv">60%</span></div><div class="bfr" title="Escritos y demandas explicados: clientes 15%, capitanes 20%"><span class="cv">15%</span><span class="lt"><b style="--c:15%"></b></span><span class="nm">Escritos y demandas explicados</span><span class="rt"><b style="--k:20%"></b></span><span class="kv">20%</span></div><div class="bfr" title="Documentos y vencimientos: clientes 7%, capitanes 40%"><span class="cv">7%</span><span class="lt"><b style="--c:7%"></b></span><span class="nm">Documentos y vencimientos</span><span class="rt"><b style="--k:40%"></b></span><span class="kv">40%</span></div><div class="bfr" title="Pagos y montos: clientes 6%, capitanes 20%"><span class="cv">6%</span><span class="lt"><b style="--c:6%"></b></span><span class="nm">Pagos y montos</span><span class="rt"><b style="--k:20%"></b></span><span class="kv">20%</span></div></div>
+    <p class="note">Clientes: % de 87, en respuestas abiertas. Capitanes: % de 5, en opciones marcadas. Muestra diferencias de foco, no una comparación exacta.</p>
+    <div class="foot"><span>Fuente: ambas encuestas.</span><button class="more" type="button" data-more="b11">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page mix" data-nm="Coinciden">
+  <div class="strip"><span class="pt">PARTE 3 · LA MEZCLA</span><span class="pn">12</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>Qué ven los dos y qué ve cada uno</h2>
+    <div class="venn">
+      <div class="vc a"><span class="k">MÁS FUERTE EN CLIENTES</span><h3>Hablar con una persona</h3><ul>
+        <li><b>Contacto con su abogado</b><span>32% de los clientes. 0 de 5 capitanes.</span></li>
+        <li><b>Acceso más fácil</b><span>10% pide WhatsApp, app o un botón directo.</span></li></ul></div>
+      <div class="vc b"><span class="k">COINCIDEN</span><h3>Ver el caso y su camino</h3><ul>
+        <li><b>En qué va su caso</b><span>48% de los clientes · 4 de 5 capitanes.</span></li>
+        <li><b>Plazos y próximos pasos</b><span>22% de los clientes · 5 de 5 capitanes.</span></li>
+        <li><b>Escritos explicados</b><span>15% de los clientes · 1 de 5 capitanes y la idea de Litigios.</span></li></ul></div>
+      <div class="vc c"><span class="k">MÁS FUERTE EN CAPITANES</span><h3>Ordenar el trámite</h3><ul>
+        <li><b>Documentos y vencimientos</b><span>2 de 5 capitanes · 7% de los clientes.</span></li>
+        <li><b>Preguntas frecuentes</b><span>3 de 5 capitanes · 17% de los clientes.</span></li></ul></div>
+    </div>
+    <div class="key"><span class="star"><svg width="22" height="22" aria-hidden="true"><use href="#i-star"/></svg></span><div><p class="kl">PUNTO CIEGO</p><p class="kv">32% vs 0%</p><p>Uno de cada tres clientes quiere saber quién lleva su caso y cómo hablarle. Ningún capitán lo marcó.</p></div></div>
+    <div class="foot"><span>Fuente: síntesis de ambas encuestas.</span><button class="more" type="button" data-more="b12">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page mix" data-nm="Hoja de ruta">
+  <div class="strip"><span class="pt">PARTE 3 · LA MEZCLA</span><span class="pn">13</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>Hoja de ruta</h2>
+    <div class="road"><div class="st"><span class="d">1</span><h3>Estado vivo del caso</h3><p>Etapa actual y fecha de la última actualización, siempre visibles.</p><div class="meters"><div class="mt c"><span>Clientes</span><span><i style="--w:48%"></i></span><b>48%</b></div><div class="mt k"><span>Capitanes</span><span><i style="--w:80%"></i></span><b>4/5</b></div></div></div><div class="st"><span class="d">2</span><h3>Línea de tiempo por servicio</h3><p>El camino completo, con plazos estimados por etapa.</p><div class="meters"><div class="mt c"><span>Clientes</span><span><i style="--w:22%"></i></span><b>22%</b></div><div class="mt k"><span>Capitanes</span><span><i style="--w:100%"></i></span><b>5/5</b></div></div></div><div class="st"><span class="d">3</span><h3>“Tu equipo”</h3><p>Quién lleva el caso, cómo contactarlo y aviso cuando cambia.</p><div class="meters"><div class="mt c"><span>Clientes</span><span><i style="--w:32%"></i></span><b>32%</b></div><div class="mt k"><span>Capitanes</span><span><i style="--w:0%"></i></span><b>0/5</b></div></div></div><div class="st"><span class="d">4</span><h3>Avisos automáticos</h3><p>Cuando hay movimiento y cuando vence un documento.</p><div class="meters"><div class="mt c"><span>Clientes</span><span><i style="--w:14%"></i></span><b>14%</b></div><div class="mt k"><span>Capitanes</span><span><i style="--w:60%"></i></span><b>3/5</b></div></div></div><div class="st"><span class="d">5</span><h3>Preguntas frecuentes por etapa</h3><p>Respuestas a lo que más se repite, por servicio.</p><div class="meters"><div class="mt c"><span>Clientes</span><span><i style="--w:17%"></i></span><b>17%</b></div><div class="mt k"><span>Capitanes</span><span><i style="--w:60%"></i></span><b>3/5</b></div></div></div><div class="st"><span class="d">6</span><h3>Escritos en lenguaje simple</h3><p>Cada escrito o resolución con una explicación breve.</p><div class="meters"><div class="mt c"><span>Clientes</span><span><i style="--w:15%"></i></span><b>15%</b></div><div class="mt k"><span>Capitanes</span><span><i style="--w:20%"></i></span><b>1/5</b></div></div></div></div>
+    <div class="foot"><span>Fuente: prioridades a partir de ambas encuestas.</span><button class="more" type="button" data-more="b13">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page mix" data-nm="Hoy vs propuesta">
+  <div class="strip"><span class="pt">PARTE 3 · LA MEZCLA</span><span class="pn">14</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>Así se ve hoy “Estado de mi caso” y así <u class="or">podría verse</u></h2>
+    <div class="mk">
+      <div class="mkc hoy"><span class="lab"><em>HOY</em></span>
+        <div class="scr" aria-label="Maqueta del portal hoy">
+          <div class="tb"><img src="recursos/logo-azul.svg" alt=""><span>Salir</span></div>
+          <div class="hh pat"><small>PORTAL DE CLIENTE</small><b>Buenas tardes, <u class="or">Paula</u></b></div>
+          <div class="bd"><span class="st2">Estado de mi caso</span>
+            <div class="pc"><span class="t1">Liquidación</span><span class="t2">Reunamos tus documentos para avanzar con tu Liquidación</span><span class="urg">Urgente</span></div>
+            <p class="mkn">Se ve la etapa, pero no cuándo se actualizó, qué viene después ni quién lleva el caso.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mkc pro"><span class="lab"><em>PROPUESTA</em></span>
+        <div class="scr" aria-label="Maqueta del portal con la propuesta">
+          <div class="tb"><img src="recursos/logo-azul.svg" alt=""><span>Salir</span></div>
+          <div class="hh pat"><small>PORTAL DE CLIENTE</small><b>Buenas tardes, <u class="or">Paula</u></b></div>
+          <div class="bd"><span class="st2">Estado de mi caso</span>
+            <div class="pc"><span class="nb">1</span><span class="t1">Liquidación · Actualizado hace 3 días</span><span class="t2">Reunamos tus documentos</span>
+              <span class="nb" style="top:auto;bottom:44px">2</span>
+              <div class="tl" aria-hidden="true"><i class="on"></i><s class="on"></s><i class="now"></i><s></s><i></i><s></s><i></i><s></s><i></i></div>
+              <div class="tlx"><span>Ingreso</span><span>Documentos</span><span>Presentación</span><span>Audiencia</span><span>Término</span></div>
+              <div class="row2"><span>Próximo paso: <b>Presentación</b></span><span>aprox. <b>2 a 4 semanas</b></span></div>
+            </div>
+            <div class="pc"><span class="nb">3</span><div class="team"><span class="av">AB</span><span><b style="color:var(--navy)">Tu equipo</b> · abogada y ejecutivo a cargo</span><span class="btn">Escribir</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="mkn"><b style="color:var(--navy)">1</b> Estado vivo con fecha · <b style="color:var(--navy)">2</b> Línea de tiempo con plazos · <b style="color:var(--navy)">3</b> “Tu equipo”. Maqueta de ejemplo, con datos ficticios.</p>
+    <div class="foot"><span>Fuente: pasos 1 a 3 de la hoja de ruta.</span><button class="more" type="button" data-more="b14m">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page mix" data-nm="Uso del portal">
+  <div class="strip"><span class="pt">ANEXO · USO DEL PORTAL</span><span class="pn">15</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>Después del primer peak, unas 310 personas por semana</h2>
+    <div class="u-grid">
+      <div class="u-chart">
+        <p class="lbl">Usuarios activos por semana · semana que empieza el…</p>
+        <div class="u-bars" role="img" aria-label="Usuarios activos por semana: 1.019, 419, 360, 317, 313, 319 y 303"><div class="u-b pk" style="--h:100.0%" title="Semana del 19 oct: 1.019 usuarios activos"><i></i><b>1.019</b></div><div class="u-b " style="--h:41.1%" title="Semana del 26 oct: 419 usuarios activos"><i></i><b>419</b></div><div class="u-b " style="--h:35.3%" title="Semana del 2 nov: 360 usuarios activos"><i></i><b>360</b></div><div class="u-b " style="--h:31.1%" title="Semana del 9 nov: 317 usuarios activos"><i></i><b>317</b></div><div class="u-b " style="--h:30.7%" title="Semana del 16 nov: 313 usuarios activos"><i></i><b>313</b></div><div class="u-b " style="--h:31.3%" title="Semana del 23 nov: 319 usuarios activos"><i></i><b>319</b></div><div class="u-b lt" style="--h:29.7%" title="Semana del 30 nov: 303 usuarios activos"><i></i><b>303</b></div></div>
+        <div class="u-x" aria-hidden="true"><span>19 oct</span><span>26 oct</span><span>2 nov</span><span>9 nov</span><span>16 nov</span><span>23 nov</span><span>30 nov</span></div>
+        <p class="u-note">La semana del 19 de octubre fue la de mayor uso: 1.019 personas, 756% más que la anterior. Desde el 9 de noviembre el uso se mantiene estable, entre 303 y 319 personas por semana.</p>
+      </div>
+      <div class="u-tiles">
+        <div class="u-t dk"><b>95%</b><p>de quienes entran realiza al menos una acción.</p></div>
+        <div class="u-t"><b>1,6</b><p>visitas por persona a la semana.</p></div>
+        <div class="u-t"><b>50 s</b><p>dura la visita típica (mediana). El promedio da 4 min 9 s porque unas pocas visitas muy largas lo suben.</p></div>
+        <div class="u-t"><b>1%</b><p>de las visitas tiene clics repetidos de frustración (5 de 485).</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>Fuente: informe semanal del Portal Cliente, 19 oct al 6 dic 2026. Las tarjetas son de la última semana (30 nov al 6 dic).</span><button class="more" type="button" data-more="u1">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page mix" data-nm="Qué hacen">
+  <div class="strip"><span class="pt">ANEXO · USO DEL PORTAL</span><span class="pn">16</span></div>
+  <div class="body">
+    <h2 class="h"><i>»</i>Lo que más hacen: mirar el estado de su caso y pagar</h2>
+    <div class="u-grid" style="grid-template-columns:1.15fr 1fr">
+      <div>
+        <p class="lbl" style="margin-bottom:10px">% de los usuarios de una semana que hizo cada cosa</p>
+        <div class="u-rings"><div class="u-r a" title="Abrió “Estado de mi caso”: 62% de los usuarios de la semana"><span class="o" role="img" aria-label="Abrió “Estado de mi caso”: 62%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk3" cx="50" cy="50" r="42" pathLength="100"/><circle class="v3" cx="50" cy="50" r="42" pathLength="100" style="--p:62.1"/></svg><b>62%</b></span><p>Abrió “Estado de mi caso”</p></div><div class="u-r b" title="Entró a “Pagar mis honorarios”: 48% de los usuarios de la semana"><span class="o" role="img" aria-label="Entró a “Pagar mis honorarios”: 48%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk3" cx="50" cy="50" r="42" pathLength="100"/><circle class="v3" cx="50" cy="50" r="42" pathLength="100" style="--p:47.7"/></svg><b>48%</b></span><p>Entró a “Pagar mis honorarios”</p></div><div class="u-r " title="Consultó “Mi servicio”: 34% de los usuarios de la semana"><span class="o" role="img" aria-label="Consultó “Mi servicio”: 34%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk3" cx="50" cy="50" r="42" pathLength="100"/><circle class="v3" cx="50" cy="50" r="42" pathLength="100" style="--p:33.9"/></svg><b>34%</b></span><p>Consultó “Mi servicio”</p></div><div class="u-r " title="Hizo clic en “Pagar en línea”: 28% de los usuarios de la semana"><span class="o" role="img" aria-label="Hizo clic en “Pagar en línea”: 28%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk3" cx="50" cy="50" r="42" pathLength="100"/><circle class="v3" cx="50" cy="50" r="42" pathLength="100" style="--p:28.1"/></svg><b>28%</b></span><p>Hizo clic en “Pagar en línea”</p></div><div class="u-r " title="Abrió un juicio: 17% de los usuarios de la semana"><span class="o" role="img" aria-label="Abrió un juicio: 17%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk3" cx="50" cy="50" r="42" pathLength="100"/><circle class="v3" cx="50" cy="50" r="42" pathLength="100" style="--p:17.3"/></svg><b>17%</b></span><p>Abrió un juicio</p></div><div class="u-r " title="Usó el WhatsApp flotante: 6% de los usuarios de la semana"><span class="o" role="img" aria-label="Usó el WhatsApp flotante: 6%"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk3" cx="50" cy="50" r="42" pathLength="100"/><circle class="v3" cx="50" cy="50" r="42" pathLength="100" style="--p:5.8"/></svg><b>6%</b></span><p>Usó el WhatsApp flotante</p></div></div>
+      </div>
+      <div class="u-pay">
+        <p class="lbl">Pagos: de quienes entran a pagar…</p>
+        <div class="big"><b>59%</b><span>hace clic en “Pagar en línea”. Promedio de 6 semanas.</span></div>
+        <div class="u-mini" role="img" aria-label="Por semana: 67%, 59%, 43%, 42%, 66% y 63%"><div class="u-b " style="--h:67%" title="Semana del 26 oct: 67%"><i></i><b>67%</b></div><div class="u-b " style="--h:59%" title="Semana del 2 nov: 59%"><i></i><b>59%</b></div><div class="u-b lo" style="--h:43%" title="Semana del 9 nov: 43%"><i></i><b>43%</b></div><div class="u-b lo" style="--h:42%" title="Semana del 16 nov: 42%"><i></i><b>42%</b></div><div class="u-b " style="--h:66%" title="Semana del 23 nov: 66%"><i></i><b>66%</b></div><div class="u-b " style="--h:63%" title="Semana del 30 nov: 63%"><i></i><b>63%</b></div></div>
+        <div class="u-mx" aria-hidden="true"><span>26 oct</span><span>2 nov</span><span>9 nov</span><span>16 nov</span><span>23 nov</span><span>30 nov</span></div>
+        <p class="u-note">Baja a mitad de mes (43% y 42%) y sube a fin y comienzo de mes. El clic no confirma que el pago se completó.</p>
+      </div>
+    </div>
+    <div class="u-key"><span class="s"><svg width="20" height="20" aria-hidden="true"><use href="#i-star"/></svg></span><div><p class="kl">ENCUESTA Y USO DICEN LO MISMO</p><p>“Estado de mi caso” es lo más usado: <b>6 de cada 10</b> lo abren cada semana. Y saber en qué va su caso es lo que más piden en la encuesta (<b>48%</b>). Lo buscan; falta que lo que encuentran esté al día.</p></div></div>
+    <div class="foot"><span>Fuente: informe semanal del Portal Cliente, promedio del 26 oct al 6 dic 2026 (sin la semana del peak).</span><button class="more" type="button" data-more="u2">Ver más</button></div>
+  </div>
+</article>
+
+<article class="page back" data-nm="Método">
+  <div class="strip"><span class="pt" style="color:var(--lav2)">MÉTODO</span><span class="pn">17</span></div>
+  <div class="body">
+    <img src="recursos/logo-deudor-blanco.svg" alt="Lexy Deudor" style="width:190px;height:auto">
+    <div>
+      <h2 class="h" style="margin-bottom:24px"><i>»</i>Método y fuentes</h2>
+      <div class="three">
+        <div><h3>Método</h3><p>Dos encuestas en línea. Las respuestas abiertas de los clientes se leyeron una por una y se agruparon en 10 temas; un cliente puede estar en varios.</p></div>
+        <div><h3>Fuentes</h3><ul><li>Clientes: 87 respuestas, 86 evaluaron el portal. Se quitó 1 respuesta de prueba.</li><li>Capitanes: 5 respuestas.</li><li>Informe semanal del Portal Cliente, 19 oct al 6 dic.</li></ul></div>
+        <div><h3>Fecha</h3><p>Diciembre 2026.</p><p style="margin-top:10px">Lexy.</p></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--lav2)">Portal Cliente: qué arreglar · Opción B</p>
+  </div>
+</article>
+</div>
+
+<template id="u1"><h2>Uso semana a semana</h2><ul><li>Usuarios activos: 1.019 · 419 · 360 · 317 · 313 · 319 · 303 (semanas del 19 oct al 30 nov).</li><li>Sesiones: 1.518 · 664 · 551 · 504 · 508 · 513 · 485.</li><li>Duración mediana: 47 s · 52 s · 53 s · 43 s · 43 s · 46 s · 50 s. El promedio subió de 2 min 48 s a 4 min 9 s.</li><li>Realiza una acción al entrar: entre 93% y 97% todas las semanas.</li><li>Páginas más visitadas: Inicio, luego Mis pagos y Mi servicio.</li></ul></template>
+<template id="u2"><h2>Qué hacen en el portal</h2><ul><li>Cada % es la suma de personas que hizo esa acción, dividida por la suma de usuarios activos, entre el 26 oct y el 6 dic.</li><li>“Estado de mi caso” baja de 60% a 55% en la última semana, mientras pagos sube a comienzo de mes.</li><li>Otras acciones: abrió una escritura 6%, felicitó al equipo 2%, ingresó un reclamo 2%, copió los datos bancarios 2%.</li><li>Pagos: personas que hicieron clic en “Pagar en línea” sobre personas que entraron a “Pagar mis honorarios”, por semana.</li></ul></template>
+<template id="b14m"><h2>Sobre la maqueta</h2><ul><li>“Hoy” reproduce la tarjeta actual de “Estado de mi caso” del portal, con un nombre ficticio.</li><li>“Propuesta” suma los tres primeros pasos de la hoja de ruta: fecha de actualización, línea de tiempo con plazos y quién lleva el caso.</li><li>Las etapas y plazos son de ejemplo; cada servicio tendría los suyos.</li></ul></template>
+<template id="b4"><h2>Evaluación del portal</h2><ul><li>Buena 28, Excelente 26, Muy buena 24, Regular 7, Muy mala 1. Una persona no respondió esta pregunta.</li><li>Grupos: Excelente o Muy buena (50), Buena (28), Regular o Muy mala (8).</li><li>Avisos más seguido: 12% en el grupo más conforme y 38% (3 de 8) en el menos conforme.</li><li>16% del grupo más conforme dijo estar bien así; en los otros grupos, nadie.</li></ul></template>
+<template id="b5"><h2>Cómo se agruparon los pedidos</h2><ul><li>Se leyeron las 87 respuestas a tres preguntas abiertas: qué información quieren, qué funciones agregarían y otros comentarios.</li><li>Cada pedido se asignó a uno de 10 temas.</li><li>29 clientes piden una cosa, 33 piden dos, 17 piden tres o más y 8 no piden nada.</li><li>“Orientación” incluye preguntas frecuentes, guías y explicar el servicio contratado. “Acceso más fácil” incluye WhatsApp, app, chat y un botón directo.</li></ul></template>
+<template id="b6"><h2>Sobre las citas</h2><ul><li>Son textuales, con correcciones mínimas de ortografía.</li><li>Se eligieron para mostrar los temas más repetidos y distintos niveles de satisfacción.</li><li>También hay elogios: “Realmente está muy completo el portal y fácil de entender”.</li></ul></template>
+<template id="b8"><h2>Votos de los capitanes</h2><ul><li>Cada capitán podía marcar varias opciones.</li><li>Opciones que nadie marcó: “Quién lleva mi caso y cómo lo contacto”.</li><li>Liquidación agregó: aviso automático cuando vence un documento.</li></ul></template>
+<template id="b9"><h2>Lo que cuesta comunicar</h2><ul><li>Litigios también menciona lo difícil de explicar los movimientos de un cuaderno de apremio y cómo cambian el caso.</li><li>Liquidación propone un asistente que responda preguntas frecuentes y derive al abogado solo cuando haga falta.</li><li>Renegociación nota que, aunque se envía una guía, el cliente no conoce el paso a paso (por ejemplo, que hay 2 audiencias).</li></ul></template>
+<template id="b11"><h2>Cómo leer el gráfico</h2><ul><li>Izquierda, índigo: % de 87 clientes que menciona el tema en sus respuestas abiertas.</li><li>Derecha, naranja: % de 5 capitanes que marcó la opción equivalente. 1 capitán = 20%.</li><li>Preguntas frecuentes y avisos vienen de “qué agregarían al portal”; el resto, de “qué necesita saber el cliente”.</li></ul></template>
+<template id="b12"><h2>Coinciden y difieren</h2><ul><li>“Coinciden”: lo piden muchos clientes y lo marcan la mayoría de los capitanes, o ambos lo proponen.</li><li>“Más fuerte en…”: un lado lo pone mucho más arriba que el otro.</li></ul></template>
+<template id="b13"><h2>Hoja de ruta</h2><ul><li>Orden sugerido por cuánta gente lo pide y cuánto ayuda a bajar las consultas.</li><li>Las barras muestran el respaldo en cada encuesta.</li><li>Pagos (6% de clientes, 1 de 5 capitanes) queda para una segunda etapa.</li></ul></template>
+<template id="b14"><h2>Uso del portal</h2><ul><li>303 usuarios activos por semana y 95% que realiza una acción al entrar: analítica del Portal Cliente.</li><li>Los cuatro gráficos quedan pendientes hasta cargar los datos semanales.</li></ul></template>
+
+<script>
+{
+const store = document.getElementById('store');
+const pages = [...store.querySelectorAll('.page')];
+const N = pages.length;
+const book = document.getElementById('book'), sl = document.getElementById('sl'), sr = document.getElementById('sr');
+const stage = document.getElementById('stage');
+const prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+const where = document.getElementById('where');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const narrow = matchMedia('(max-width: 699px)');
+let forceSingle = false, cur = 0, busy = false, lastSingle = false;
+
+/* Pliegos: en doble página la portada va sola a la derecha y la contraportada sola a la izquierda */
+function spreads(){
+  if (single()) return pages.map((p, i) => [i]);
+  const out = [[null, 0]];
+  for (let i = 1; i < N; i += 2) out.push([i, i + 1 < N ? i + 1 : null]);
+  return out;
+}
+function single(){ return forceSingle || narrow.matches || innerWidth < 1100; }
+function spreadOf(pi){ return spreads().findIndex(s => s.includes(pi)); }
+
+function fit(){
+  if (narrow.matches) { book.style.transform = ''; return; }
+  const w = single() ? 960 : 1920;
+  const s = Math.min((stage.clientWidth - 140) / w, (stage.clientHeight - 24) / 600);
+  book.style.transform = 'translate(-50%,-50%) scale(' + Math.max(.2, s) + ')';
+}
+function place(slot, idx){
+  slot.innerHTML = '';
+  if (idx == null) return;
+  const p = pages[idx]; p.classList.remove('in'); slot.appendChild(p);
+  requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add('in'); count(p); }));
+}
+function clone(idx){
+  if (idx == null) { const d = document.createElement('div'); d.className = 'page'; return d; }
+  const c = pages[idx].cloneNode(true); c.classList.add('in', 'static'); return c;
+}
+function render(si){
+  const sp = spreads()[si];
+  book.classList.toggle('single', single());
+  if (single()) { place(sl, sp[0]); sr.innerHTML = ''; }
+  else { place(sl, sp[0]); place(sr, sp[1]); }
+  cur = si; lastSingle = single(); ui(); fit();
+}
+function ui(){
+  const sps = spreads(), sp = sps[cur].filter(x => x != null);
+  prevB.disabled = cur === 0; nextB.disabled = cur === sps.length - 1;
+  where.textContent = '· ' + sp.map(i => i + 1).join('–') + ' de ' + N;
+  document.querySelectorAll('.th').forEach((t, i) => t.setAttribute('aria-current', sp.includes(i)));
+  const a = document.querySelector('.th[aria-current=true]'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  try { history.replaceState(null, '', '#p' + (sp[0] + 1)); } catch (e) {}
+}
+
+/* Cifras que cuentan hacia arriba */
+function count(p){
+  p.querySelectorAll('.cnt').forEach(el => {
+    const to = +el.dataset.to;
+    if (reduce.matches) { el.textContent = to; return; }
+    const t0 = performance.now(), dur = 900;
+    const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
+/* Sonido de papel (sintetizado, apagado por defecto) */
+let ac = null, sound = false;
+function rustle(){
+  if (!sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const len = .32, buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) { const t = i / d.length; d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * t), 2) * (0.6 + 0.4 * Math.random()); }
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = .7;
+    const g = ac.createGain(); g.gain.value = .16;
+    src.connect(bp).connect(g).connect(ac.destination); src.start();
+  } catch (e) {}
+}
+
+/* Giro de página 3D */
+function animateLeaf(leaf, from, to, done){
+  if (reduce.matches) { done(); return; }
+  const a = leaf.animate([{ transform: 'rotateY(' + from + 'deg)', '--shade': 0 }, { transform: 'rotateY(' + ((from + to) / 2) + 'deg)', '--shade': 1, offset: .5 }, { transform: 'rotateY(' + to + 'deg)', '--shade': 0 }], { duration: 750, easing: 'cubic-bezier(.45,.05,.35,1)' });
+  a.onfinish = done; a.oncancel = done;
+}
+function makeLeaf(front, back, side){
+  const lf = document.createElement('div'); lf.className = 'leaf';
+  const f = document.createElement('div'); f.className = 'face front'; f.appendChild(front);
+  const b = document.createElement('div'); b.className = 'face back'; b.appendChild(back);
+  lf.append(f, b);
+  if (narrow.matches) { lf.style.left = '0'; lf.style.top = '0'; lf.style.height = sl.offsetHeight + 'px'; }
+  else lf.style.left = side === 'r' ? '960px' : '0';
+  lf.style.transformOrigin = side === 'r' ? 'left center' : 'right center';
+  book.appendChild(lf); return lf;
+}
+function go(si){
+  const sps = spreads();
+  if (busy || si === cur || si < 0 || si >= sps.length) return;
+  const fwd = si > cur, old = sps[cur], nw = sps[si];
+  rustle();
+  if (reduce.matches || Math.abs(si - cur) > 1) { render(si); return; }
+  busy = true;
+  if (single()) {
+    if (fwd) {
+      const lf = makeLeaf(clone(old[0]), clone(null), 'r'); lf.style.left = '0';
+      place(sl, nw[0]);
+      animateLeaf(lf, 0, -170, () => { lf.remove(); cur = si; ui(); busy = false; });
+    } else {
+      const lf = makeLeaf(clone(nw[0]), clone(null), 'r'); lf.style.left = '0';
+      lf.style.transform = 'rotateY(-170deg)';
+      animateLeaf(lf, -170, 0, () => { lf.remove(); place(sl, nw[0]); cur = si; ui(); busy = false; });
+    }
+    return;
+  }
+  if (fwd) {
+    const lf = makeLeaf(clone(old[1]), clone(nw[0]), 'r');
+    place(sr, nw[1]);
+    animateLeaf(lf, 0, -180, () => { lf.remove(); place(sl, nw[0]); cur = si; ui(); busy = false; });
+  } else {
+    const lf = makeLeaf(clone(old[0]), clone(nw[1]), 'l');
+    place(sl, nw[0]);
+    animateLeaf(lf, 0, 180, () => { lf.remove(); place(sr, nw[1]); cur = si; ui(); busy = false; });
+  }
+}
+const goPage = pi => go(spreadOf(pi));
+
+/* Miniaturas */
+const thumbs = document.getElementById('thumbs');
+pages.forEach((p, i) => {
+  const b = document.createElement('button'); b.className = 'th'; b.type = 'button';
+  b.setAttribute('aria-label', 'Ir a la página ' + (i + 1) + ': ' + p.dataset.nm);
+  const m = document.createElement('span'); m.className = 'mini'; const c = clone(i); c.querySelectorAll('button').forEach(x => x.tabIndex = -1); m.appendChild(c);
+  const s = document.createElement('small'); s.textContent = (i + 1) + ' · ' + p.dataset.nm;
+  b.append(m, s); b.addEventListener('click', () => goPage(i)); thumbs.appendChild(b);
+});
+
+/* Navegación */
+prevB.addEventListener('click', () => go(cur - 1));
+nextB.addEventListener('click', () => go(cur + 1));
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('sheet').hidden) { if (e.key === 'Escape') closeSheet(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  if (e.key === 'Home') go(0); if (e.key === 'End') go(spreads().length - 1);
+});
+let sx = 0, sy = 0, tr = false;
+stage.addEventListener('touchstart', e => { if (e.touches.length !== 1) return; tr = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+stage.addEventListener('touchend', e => {
+  if (!tr) return; tr = false;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) go(cur + (dx < 0 ? 1 : -1));
+}, { passive: true });
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go]'); if (t && !t.closest('.leaf,.th')) goPage(+t.dataset.go - 1);
+  const m = e.target.closest('[data-more]'); if (m && !m.closest('.leaf,.th')) openSheet(m.dataset.more, m);
+});
+
+/* Ver más */
+const sheet = document.getElementById('sheet'); let lastBtn = null;
+function openSheet(id, btn){
+  const tpl = document.getElementById(id); if (!tpl) return;
+  const frag = tpl.content.cloneNode(true);
+  document.getElementById('sheet-t').textContent = frag.querySelector('h2').textContent;
+  frag.querySelector('h2').remove();
+  const b = document.getElementById('sheet-b'); b.innerHTML = ''; b.appendChild(frag);
+  sheet.hidden = false; lastBtn = btn; document.getElementById('sheet-x').focus();
+}
+function closeSheet(){ sheet.hidden = true; if (lastBtn) lastBtn.focus(); }
+document.getElementById('sheet-x').addEventListener('click', closeSheet);
+sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+
+/* Vista y sonido */
+const viewB = document.getElementById('view');
+viewB.addEventListener('click', () => {
+  const pi = spreads()[cur].find(x => x != null);
+  forceSingle = !forceSingle; viewB.setAttribute('aria-pressed', forceSingle);
+  const lab = forceSingle ? 'Ver doble página' : 'Ver una página a la vez'; viewB.title = lab; viewB.setAttribute('aria-label', lab);
+  render(spreadOf(pi));
+});
+const sndB = document.getElementById('snd');
+sndB.addEventListener('click', () => {
+  sound = !sound; sndB.setAttribute('aria-pressed', sound);
+  const lab = sound ? 'Silenciar sonido de página' : 'Activar sonido de página'; sndB.title = lab; sndB.setAttribute('aria-label', lab);
+  document.getElementById('snd-i').innerHTML = sound ? '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/>';
+  if (sound) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} rustle(); }
+});
+
+/* Inicio y cambios de tamaño */
+const ro = new ResizeObserver(() => {
+  if (single() !== lastSingle) { const pi = (spreadsFor(lastSingle)[cur] || []).find(x => x != null) || 0; render(spreadOf(pi)); }
+  else fit();
+});
+function spreadsFor(wasSingle){ if (wasSingle) return pages.map((p, i) => [i]); const out = [[null, 0]]; for (let i = 1; i < N; i += 2) out.push([i, i + 1 < N ? i + 1 : null]); return out; }
+ro.observe(stage);
+const m = /^#p(\d+)$/.exec(location.hash);
+render(spreadOf(m ? Math.min(N, Math.max(1, +m[1])) - 1 : 0));
+addEventListener('hashchange', () => { const k = /^#p(\d+)$/.exec(location.hash); if (k) { const si = spreadOf(+k[1] - 1); if (si !== cur && si >= 0) render(si); } });
+}
+</script>
+</body>
+</html>
